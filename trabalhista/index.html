@@ -4,105 +4,233 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Advogado trabalhista no Piauí, Maranhão, Goiás e DF | HRS Advocacia</title>
-  <meta name="description" content="Demissão, rescisão, carteira assinada, FGTS, horas extras ou justa causa? Converse com um advogado trabalhista pelo WhatsApp. Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal." />
+  <meta name="description" content="Saiu da empresa e o acerto não veio certo? Confira o que você recebeu, veja seus prazos e fale com um advogado trabalhista pelo WhatsApp. Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hrsadvocacia.adv.br/trabalhista/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Advogado trabalhista no Piauí, Maranhão, Goiás e DF" />
-  <meta property="og:description" content="Converse com um advogado trabalhista pelo WhatsApp. Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal." />
+  <meta property="og:title" content="Saiu da empresa e o acerto não veio certo?" />
+  <meta property="og:description" content="Confira o seu acerto, veja seus prazos e fale com um advogado trabalhista pelo WhatsApp. Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal." />
   <meta property="og:url" content="https://hrsadvocacia.adv.br/trabalhista/" />
-  <meta property="og:image" content="https://hrsadvocacia.adv.br/paulo.jpg" />
-  <meta name="theme-color" content="#1a2a4a" />
+  <meta property="og:image" content="https://hrsadvocacia.adv.br/trabalhista/paulo-retrato.jpg" />
+  <meta name="theme-color" content="#1b2b4b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/lp/lp.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    .servicos { display: grid; gap: 12px; margin-top: 18px; }
-    .servico { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
-    .servico strong { display: block; color: var(--ink); font-size: 1.02rem; margin-bottom: 4px; }
-    .servico p { font-size: .95rem; }
-    .estados { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .estados span { background: var(--gold-soft); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: .92rem; }
-    @media (min-width: 760px) { .servicos { grid-template-columns: 1fr 1fr; } }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --carteira: #1b2b4b;
+      --carteira-funda: #132039;
+      --ouro: #c9a84c;
+      --papel: #ffffff;
+      --fundo: #e9edf3;
+      --tinta: #1c2233;
+      --texto: #3b4557;
+      --apagado: #6f7a8d;
+      --linha: #d5dbe5;
+      --carimbo: #b3261e;
+      --wa: #1e8a4c;
+      --wa-escuro: #17703d;
+      --serifa: 'Bitter', Georgia, serif;
+      --sans: 'Public Sans', system-ui, sans-serif;
+    }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--texto); background: var(--fundo); padding-bottom: 88px; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+    .col { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Topo ---------- */
+    .topo { background: var(--carteira-funda); }
+    .topo .col { display: flex; align-items: center; min-height: 56px; }
+    .marca { text-decoration: none; display: flex; align-items: center; gap: 10px; color: #fff; }
+    .marca b { font-family: var(--serifa); font-size: 1.45rem; color: var(--ouro); letter-spacing: .04em; }
+    .marca span { font-size: .78rem; color: #b8c2d6; line-height: 1.25; }
+
+    /* ---------- Abertura ---------- */
+    .abertura { background: var(--carteira); color: #fff; padding: 32px 0 96px; }
+    .abertura h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(2rem, 8.6vw, 3.1rem); line-height: 1.08; letter-spacing: -.012em; max-width: 15ch; }
+    .apresentacao { display: grid; grid-template-columns: 104px 1fr; gap: 16px; margin: 24px 0 26px; align-items: start; }
+    .apresentacao img { width: 104px; height: 136px; object-fit: cover; object-position: center 12%; border-radius: 4px; }
+    .apresentacao p { color: #dfe5f0; font-size: .98rem; line-height: 1.55; }
+    .assinatura { display: block; margin-top: 10px; font-family: var(--serifa); color: var(--ouro); font-size: 1rem; line-height: 1.3; }
+    .assinatura small { display: block; font-family: var(--sans); color: #9fabc2; font-size: .8rem; }
+    .regiao { margin-top: 14px; font-size: .92rem; color: #b8c2d6; }
+
+    .btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 14px 22px; border-radius: 10px; background: var(--wa); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; line-height: 1.25; text-align: center; }
+    .btn-wa:hover { background: var(--wa-escuro); }
+    .btn-wa svg { width: 24px; height: 24px; flex: none; }
+
+    /* ---------- Conferência (o recibo) ---------- */
+    .conferencia { margin-top: -64px; position: relative; }
+    .recibo { background: var(--papel); color: var(--tinta); padding: 26px 20px 44px; border-radius: 6px 6px 0 0;
+      filter: drop-shadow(0 14px 22px rgba(19,32,57,.28));
+      -webkit-mask: radial-gradient(circle 9px at 50% 100%, transparent 97%, #000 100%) 50% 100% / 22px 100% repeat-x;
+              mask: radial-gradient(circle 9px at 50% 100%, transparent 97%, #000 100%) 50% 100% / 22px 100% repeat-x; }
+    .recibo h2 { font-family: var(--serifa); font-size: 1.6rem; line-height: 1.2; color: var(--tinta); }
+    .recibo .instrucao { margin-top: 6px; font-size: .97rem; }
+
+    .campo { margin-top: 18px; }
+    .campo label { display: block; font-weight: 600; font-size: .95rem; color: var(--tinta); margin-bottom: 6px; }
+    .campo select, .campo input { width: 100%; min-height: 50px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--tinta); background: #fff; border: 1.5px solid var(--linha); border-radius: 8px; -webkit-appearance: none; appearance: none; }
+    .campo select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c2233' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
+    .campo select:focus, .campo input:focus { border-color: var(--carteira); outline: none; box-shadow: 0 0 0 3px rgba(201,168,76,.4); }
+    .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .itens { list-style: none; margin-top: 20px; border-top: 2px solid var(--tinta); }
+    .item { border-bottom: 1px dashed var(--linha); }
+    .item label { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 12px 2px; cursor: pointer; }
+    .item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .item .nome { font-family: var(--serifa); font-weight: 600; font-size: 1.04rem; color: var(--tinta); line-height: 1.3; }
+    .item .nota { display: block; font-family: var(--sans); font-weight: 400; font-size: .84rem; color: var(--apagado); margin-top: 2px; }
+    .marcador { width: 30px; height: 30px; border: 2px solid var(--tinta); border-radius: 4px; display: grid; place-items: center; }
+    .marcador svg { width: 22px; height: 22px; stroke: var(--carteira); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .2s ease-out; }
+    .item input:checked + .marcador svg { stroke-dashoffset: 0; }
+    .item input:focus-visible + .marcador { outline: 3px solid var(--ouro); outline-offset: 2px; }
+    .item.nao-se-aplica .nome { color: var(--apagado); font-weight: 500; }
+    .item.nao-se-aplica .marcador { border-color: var(--linha); }
+    .item.nao-se-aplica .nota { font-style: italic; }
+    .item.nao-se-aplica label { cursor: default; }
+
+    .resultado { position: relative; min-height: 92px; margin-top: 14px; display: flex; align-items: center; }
+    .resumo { font-size: .88rem; line-height: 1.45; max-width: 52%; }
+    .carimbo { position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(-8deg); border: 3px double var(--carimbo); color: var(--carimbo); border-radius: 8px; padding: 6px 12px; font-family: var(--serifa); font-weight: 700; font-size: 1.25rem; line-height: 1.1; text-align: center; white-space: nowrap; opacity: 0; }
+    .carimbo.ok { border-color: var(--carteira); color: var(--carteira); }
+    .carimbo.on { opacity: .9; animation: bater .32s cubic-bezier(.3,1.5,.5,1); }
+    @keyframes bater { from { transform: translateY(-50%) rotate(-15deg) scale(1.7); opacity: 0; } to { transform: translateY(-50%) rotate(-8deg) scale(1); opacity: .9; } }
+
+    .prazos { border-top: 2px solid var(--tinta); }
+    .datas { list-style: none; margin-top: 6px; }
+    .datas li { padding: 11px 0; border-bottom: 1px dashed var(--linha); font-size: .94rem; }
+    .datas li strong { display: block; font-family: var(--serifa); font-size: 1.12rem; color: var(--tinta); }
+    .datas li em { display: block; font-style: normal; font-size: .85rem; color: var(--carimbo); margin-top: 2px; }
+    .datas[hidden] { display: none; }
+    .ressalva { margin-top: 18px; font-size: .82rem; color: var(--apagado); }
+    .envio { margin-top: 18px; }
+    .envio .privado { margin-top: 10px; font-size: .84rem; color: var(--apagado); text-align: center; }
+
+    /* ---------- Seções de baixo ---------- */
+    .secao { padding: 52px 0 4px; }
+    .secao h2 { font-family: var(--serifa); font-size: 1.55rem; line-height: 1.2; color: var(--tinta); }
+    .secao .col > p { margin-top: 8px; max-width: 58ch; }
+
+    .assuntos { list-style: none; margin-top: 16px; border-top: 1px solid var(--linha); }
+    .assuntos li { border-bottom: 1px solid var(--linha); }
+    .assuntos a { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 15px 0; text-decoration: none; }
+    .assuntos strong { display: block; font-family: var(--serifa); font-size: 1.06rem; color: var(--tinta); line-height: 1.3; }
+    .assuntos div span { display: block; font-size: .92rem; line-height: 1.45; margin-top: 3px; }
+    .assuntos .falar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--wa); color: #fff; }
+    .assuntos .falar svg { width: 22px; height: 22px; }
+    .assuntos a:hover strong { text-decoration: underline; text-decoration-color: var(--ouro); text-underline-offset: 4px; }
+
+    .passos { list-style: none; counter-reset: p; margin-top: 16px; }
+    .passos li { counter-increment: p; display: grid; grid-template-columns: 42px 1fr; gap: 14px; padding: 10px 0; }
+    .passos li::before { content: counter(p); width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--carteira); color: var(--ouro); font-family: var(--serifa); font-weight: 700; font-size: 1.15rem; }
+    .passos strong { display: block; color: var(--tinta); }
+    .separe { margin-top: 14px; font-weight: 600; color: var(--tinta); }
+    .docs { margin-top: 6px; padding-left: 20px; font-size: .95rem; }
+    .docs li { margin: 4px 0; }
+
+    details { border-bottom: 1px solid var(--linha); }
+    .duvidas { margin-top: 16px; border-top: 1px solid var(--linha); }
+    summary { list-style: none; cursor: pointer; padding: 15px 34px 15px 0; position: relative; font-weight: 600; color: var(--tinta); }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; position: absolute; right: 4px; top: 10px; font-family: var(--serifa); font-size: 1.5rem; color: var(--ouro); }
+    details[open] summary::after { content: '−'; }
+    details p { padding: 0 0 16px; font-size: .97rem; max-width: 60ch; }
+
+    /* ---------- Rodapé ---------- */
+    .rodape { margin-top: 60px; background: var(--carteira-funda); color: #aab5ca; font-size: .84rem; padding: 32px 0 30px; }
+    .rodape strong { color: #fff; font-family: var(--serifa); font-size: 1rem; font-weight: 600; }
+    .rodape p { margin-top: 10px; }
+    .rodape a { color: #dfe5f0; }
+    .rodape .links a { margin-right: 14px; }
+
+    /* ---------- Barra fixa ---------- */
+    .barra { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(233,237,243,.96); border-top: 1px solid var(--linha); transform: translateY(110%); transition: transform .25s ease; z-index: 10; }
+    .barra.on { transform: none; }
+    .barra .btn-wa { max-width: 600px; margin: 0 auto; min-height: 52px; }
+
+    @media (min-width: 760px) {
+      body { padding-bottom: 0; }
+      .barra { display: none; }
+      .abertura { padding: 52px 0 110px; }
+      .apresentacao { grid-template-columns: 132px 1fr; gap: 22px; }
+      .apresentacao img { width: 132px; height: 172px; }
+      .apresentacao p { font-size: 1.05rem; }
+      .abertura .btn-wa { width: auto; display: inline-flex; }
+      .recibo { padding: 34px 38px 50px; }
+    }
+    @media (max-width: 359px) { .dupla { grid-template-columns: 1fr; } .resumo { max-width: 52%; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
   </style>
   <script src="/rastreamento.js"></script>
 </head>
 <body data-area="trabalhista">
 
-  <header class="lp-top">
-    <div class="wrap">
-      <a class="lp-logo" href="/index.html" aria-label="HRS Advocacia — página inicial">
-        <b>HRS</b><span>Advocacia &amp;<br>Consultoria Jurídica</span>
-      </a>
-      <small>PI · MA · GO · DF</small>
+  <header class="topo">
+    <div class="col">
+      <a class="marca" href="/index.html" aria-label="HRS Advocacia, página inicial"><b>HRS</b><span>Advocacia &amp;<br>Consultoria Jurídica</span></a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Advogado trabalhista</p>
-        <h1>Problema com o emprego? <em>Fale com um advogado trabalhista</em> pelo WhatsApp.</h1>
-        <p class="lead">Demissão, rescisão, trabalho sem carteira assinada, FGTS, horas extras ou justa causa. Conte o que aconteceu e entenda quais direitos se aplicam ao seu caso. Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal.</p>
-        <a class="btn-wa js-wa" data-ponto="topo" href="https://wa.me/5586988064858" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg>
-          Falar com o advogado pelo WhatsApp
-        </a>
-        <br /><a class="btn-ghost" href="#situacao">Ou marque primeiro o que aconteceu ↓</a>
-        <p class="meta">Atendimento on-line · Você conversa e envia os documentos pelo celular</p>
-      </div>
-    </section>
-
-    <section class="blk">
-      <div class="wrap">
-        <h2>Em que podemos ajudar</h2>
-        <p class="sub">As situações mais comuns de quem procura um advogado trabalhista.</p>
-        <div class="servicos">
-          <div class="servico"><strong>Rescisão não paga ou paga errada</strong><p>Acerto que não veio, valor menor que o devido, férias e 13º proporcionais.</p></div>
-          <div class="servico"><strong>Trabalho sem carteira assinada</strong><p>Reconhecimento do vínculo de emprego e dos direitos do período sem registro.</p></div>
-          <div class="servico"><strong>FGTS e multa de 40%</strong><p>Depósitos que faltam no extrato e multa rescisória não paga.</p></div>
-          <div class="servico"><strong>Justa causa</strong><p>Análise da dispensa por justa causa e da possibilidade de revertê-la.</p></div>
-          <div class="servico"><strong>Horas extras e intervalo</strong><p>Jornada além do contratado, intervalo de almoço não concedido e trabalho em folgas e feriados.</p></div>
-          <div class="servico"><strong>Rescisão indireta</strong><p>Quando a empresa descumpre o contrato (salário atrasado, FGTS não depositado, tratamento abusivo) e você quer sair sem perder direitos.</p></div>
+    <section class="abertura">
+      <div class="col">
+        <h1>Saiu da empresa e o acerto não veio certo?</h1>
+        <div class="apresentacao">
+          <img src="/trabalhista/paulo-retrato.jpg" alt="Dr. Paulo Renand da Silva Ramalho, advogado trabalhista" width="400" height="520" />
+          <p>Sou advogado trabalhista. Me conte pelo WhatsApp o que aconteceu: eu leio, peço os documentos que fazem diferença e digo com franqueza quais direitos se aplicam ao seu caso.
+            <span class="assinatura">Paulo Renand<small>OAB/PI 22.759</small></span>
+          </p>
         </div>
+        <a class="btn-wa js-wa" data-ponto="topo" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg>Falar com o Paulo no WhatsApp</a>
+        <p class="regiao">Atendo trabalhadores de todo o Piauí, Maranhão, Goiás e Distrito Federal, sem você precisar sair de casa.</p>
       </div>
     </section>
 
-    <section class="blk alt" id="situacao">
-      <div class="wrap">
-        <h2>O que aconteceu com você?</h2>
-        <p class="sub">Marque tudo o que se aplica. A mensagem para o WhatsApp sai pronta, e o advogado já começa sabendo do seu caso.</p>
+    <section class="conferencia" id="conferencia">
+      <div class="col">
+        <form class="recibo" id="recibo" novalidate onsubmit="return false">
+          <h2>Confira o seu acerto</h2>
+          <p class="instrucao">Marque o que você recebeu. O que ficar sem marcar vai na mensagem para o advogado.</p>
 
-        <form id="formSituacao" novalidate>
-          <fieldset class="checks" style="border:0">
-            <legend class="sr-only" style="position:absolute;left:-9999px">Situações</legend>
-            <label class="check"><input type="checkbox" name="s" value="Fui demitido(a) e não recebi o acerto (verbas rescisórias)" /><span class="box"></span>Não recebi o acerto da rescisão</label>
-            <label class="check"><input type="checkbox" name="s" value="Recebi o acerto, mas acho que o valor veio menor" /><span class="box"></span>Recebi, mas o valor parece menor</label>
-            <label class="check"><input type="checkbox" name="s" value="Trabalhei sem carteira assinada (ou parte do tempo)" /><span class="box"></span>Trabalhei sem carteira assinada</label>
-            <label class="check"><input type="checkbox" name="s" value="O FGTS não foi depositado ou faltam meses" /><span class="box"></span>Faltam depósitos de FGTS</label>
-            <label class="check"><input type="checkbox" name="s" value="Fui dispensado(a) por justa causa e discordo" /><span class="box"></span>Fui dispensado por justa causa e discordo</label>
-            <label class="check"><input type="checkbox" name="s" value="Fazia horas extras que não eram pagas" /><span class="box"></span>Fazia horas extras sem receber</label>
-            <label class="check"><input type="checkbox" name="s" value="Ainda trabalho, mas a empresa descumpre o contrato e quero sair" /><span class="box"></span>Ainda trabalho e quero sair por culpa da empresa</label>
-            <label class="check"><input type="checkbox" name="s" value="Sofri acidente ou adoeci por causa do trabalho" /><span class="box"></span>Sofri acidente ou adoeci pelo trabalho</label>
-          </fieldset>
+          <div class="campo">
+            <label for="motivo">Como foi a saída?</label>
+            <select id="motivo">
+              <option value="">Escolha</option>
+              <option value="semjusta">Mandado embora sem justa causa</option>
+              <option value="justa">Mandado embora por justa causa</option>
+              <option value="demissao">Pedi demissão</option>
+              <option value="acordo">Acordo com a empresa</option>
+              <option value="outro">Outra situação</option>
+            </select>
+          </div>
 
-          <div class="campos-2">
+          <ul class="itens" id="itens"></ul>
+
+          <div class="resultado" aria-live="polite">
+            <p class="resumo" id="resumo">Toque em cada item que você recebeu.</p>
+            <div class="carimbo" id="carimbo" aria-hidden="true"></div>
+          </div>
+
+          <div class="prazos">
             <div class="campo">
-              <label for="quando">Quando o contrato terminou?</label>
-              <select id="quando" name="quando">
-                <option value="">Selecione</option>
-                <option>Ainda estou trabalhando</option>
-                <option>Há menos de 3 meses</option>
-                <option>Entre 3 meses e 1 ano</option>
-                <option>Entre 1 e 2 anos</option>
-                <option value="Há mais de 2 anos">Há mais de 2 anos</option>
-              </select>
+              <label for="saida">Dia em que saiu da empresa</label>
+              <input id="saida" type="date" />
             </div>
+            <ul class="datas" id="datas" hidden></ul>
+          </div>
+
+          <div class="dupla">
             <div class="campo">
-              <label for="estado">Em que estado você trabalhava?</label>
-              <select id="estado" name="estado">
-                <option value="">Selecione</option>
+              <label for="estado">Estado</label>
+              <select id="estado">
+                <option value="">Escolha</option>
                 <option>Piauí</option>
                 <option>Maranhão</option>
                 <option>Goiás</option>
@@ -110,130 +238,101 @@
                 <option>Outro estado</option>
               </select>
             </div>
-          </div>
-
-          <div class="campos-2">
             <div class="campo">
-              <label for="cidade">Cidade <span style="font-weight:500;color:var(--muted)">(opcional)</span></label>
-              <input id="cidade" name="cidade" type="text" autocomplete="address-level2" maxlength="50" />
-            </div>
-            <div class="campo">
-              <label for="nome">Seu primeiro nome <span style="font-weight:500;color:var(--muted)">(opcional)</span></label>
-              <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="40" />
+              <label for="cidade">Cidade</label>
+              <input id="cidade" type="text" autocomplete="address-level2" maxlength="50" />
             </div>
           </div>
-
-          <div class="aviso" id="avisoPrazo" role="status">
-            Em regra, a ação trabalhista precisa ser proposta em até <strong>2 anos</strong> após o fim do contrato. Se já passou desse prazo, ainda vale conversar para verificar a data exata e as particularidades do caso.
+          <div class="campo">
+            <label for="nome">Seu primeiro nome, se quiser</label>
+            <input id="nome" type="text" autocomplete="given-name" maxlength="40" />
           </div>
 
-          <a class="btn-wa js-wa" data-ponto="checklist" href="https://wa.me/5586988064858" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg>
-            Enviar pelo WhatsApp
-          </a>
-          <p class="priv">Nada é enviado por esta página. Você confere a mensagem no WhatsApp e decide se manda.</p>
+          <p class="ressalva">Esta conferência é só uma orientação. Ela não calcula valores e não substitui a análise do advogado, que confere as datas e os documentos do seu caso.</p>
+
+          <div class="envio">
+            <a class="btn-wa js-wa" data-ponto="conferencia" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg>Mandar a conferência no WhatsApp</a>
+            <p class="privado">Nada é enviado por esta página. A mensagem abre pronta no seu WhatsApp e você decide se manda.</p>
+          </div>
         </form>
       </div>
     </section>
 
-    <section class="blk">
-      <div class="wrap">
-        <h2>Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal</h2>
-        <p class="sub">Você não precisa morar perto de um escritório. Os processos da Justiça do Trabalho são eletrônicos, e o atendimento é feito à distância.</p>
-        <div class="estados"><span>Piauí</span><span>Maranhão</span><span>Goiás</span><span>Distrito Federal</span></div>
-        <div class="passos" style="margin-top:22px">
-          <div class="passo"><div><strong>Você manda a mensagem</strong>Pelo WhatsApp, contando o que aconteceu.</div></div>
-          <div class="passo"><div><strong>O advogado analisa os documentos</strong>Você envia fotos ou prints pelo celular. Carteira de trabalho, extrato do FGTS e termo de rescisão mostram o que foi pago e o que faltou.</div></div>
-          <div class="passo"><div><strong>Você recebe a orientação</strong>Quais direitos se aplicam ao seu caso e quais caminhos existem, com ou sem ação judicial.</div></div>
-        </div>
-        <p style="margin-top:22px;font-weight:700;color:var(--ink)">Se tiver em mãos, separe:</p>
+    <section class="secao">
+      <div class="col">
+        <h2>O problema não é a rescisão?</h2>
+        <p>Toque no assunto e a conversa já começa por ele.</p>
+        <ul class="assuntos">
+          <li><a class="js-wa" data-ponto="assunto" data-assunto="Trabalhei sem carteira assinada e quero entender os meus direitos." href="https://wa.me/5586988064858" target="_blank" rel="noopener"><div><strong>Trabalhei sem carteira assinada</strong><span>O tempo sem registro também gera direitos, e há formas de provar.</span></div><span class="falar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg></span></a></li>
+          <li><a class="js-wa" data-ponto="assunto" data-assunto="Fui dispensado por justa causa e não concordo." href="https://wa.me/5586988064858" target="_blank" rel="noopener"><div><strong>Recebi justa causa e não concordo</strong><span>Nem toda falta permite a justa causa.</span></div><span class="falar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg></span></a></li>
+          <li><a class="js-wa" data-ponto="assunto" data-assunto="Ainda trabalho, mas a empresa não cumpre o contrato e quero sair sem perder direitos." href="https://wa.me/5586988064858" target="_blank" rel="noopener"><div><strong>Ainda trabalho e a empresa não cumpre o combinado</strong><span>Salário atrasado ou FGTS sem depósito podem permitir sair sem perder direitos. Converse antes de pedir demissão.</span></div><span class="falar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg></span></a></li>
+          <li><a class="js-wa" data-ponto="assunto" data-assunto="Fazia horas extras que não eram pagas." href="https://wa.me/5586988064858" target="_blank" rel="noopener"><div><strong>Fazia hora extra sem receber</strong><span>Inclui intervalo de almoço cortado e trabalho em folga e feriado.</span></div><span class="falar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg></span></a></li>
+          <li><a class="js-wa" data-ponto="assunto" data-assunto="Sofri acidente ou adoeci por causa do trabalho." href="https://wa.me/5586988064858" target="_blank" rel="noopener"><div><strong>Me acidentei ou adoeci por causa do trabalho</strong><span>Pode haver estabilidade no emprego e outros direitos.</span></div><span class="falar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="col">
+        <h2>Como funciona de longe</h2>
+        <p>Os processos da Justiça do Trabalho são eletrônicos. Você resolve pelo celular, de qualquer cidade do Piauí, Maranhão, Goiás ou Distrito Federal.</p>
+        <ol class="passos">
+          <li><div><strong>Você manda a mensagem</strong>Conta o que aconteceu, do seu jeito.</div></li>
+          <li><div><strong>O advogado olha os documentos</strong>Você manda fotos ou prints. Carteira de trabalho, extrato do FGTS e termo de rescisão mostram o que foi pago e o que faltou.</div></li>
+          <li><div><strong>Você recebe a orientação</strong>Quais direitos se aplicam e quais caminhos existem, com ou sem ação na Justiça.</div></li>
+        </ol>
+        <p class="separe">Se tiver em mãos, já separe:</p>
         <ul class="docs">
           <li>Carteira de trabalho digital (print das telas do contrato)</li>
           <li>Extrato do FGTS (app FGTS da Caixa)</li>
-          <li>Termo de Rescisão (TRCT), se recebeu</li>
+          <li>Termo de rescisão, se recebeu</li>
           <li>Contracheques, mensagens ou fotos que mostrem horários e pagamentos</li>
         </ul>
       </div>
     </section>
 
-    <section class="blk alt">
-      <div class="wrap">
-        <h2>Prazos que você precisa conhecer</h2>
-        <p class="sub">O que a lei prevê, em regra, para quem foi dispensado.</p>
-        <div class="prazos">
-          <div class="prazo">
-            <b>10 dias</b>
-            <p>para a empresa pagar as verbas rescisórias, contados do fim do contrato. O atraso gera multa de um salário em favor do trabalhador.</p>
-            <small>CLT, art. 477, §§ 6º e 8º</small>
-          </div>
-          <div class="prazo">
-            <b>7 a 120 dias</b>
-            <p>após a dispensa, é o período para pedir o seguro-desemprego, para quem preenche os requisitos.</p>
-            <small>Resolução CODEFAT nº 467/2005</small>
-          </div>
-          <div class="prazo">
-            <b>2 anos</b>
-            <p>após o fim do contrato para entrar com a ação, podendo cobrar direitos dos últimos 5 anos.</p>
-            <small>Constituição Federal, art. 7º, XXIX</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="blk">
-      <div class="wrap">
-        <h2>Quem vai conversar com você</h2>
-        <div class="adv" style="margin-top:18px">
-          <img src="/paulo.jpg" alt="Dr. Paulo Renand da Silva Ramalho" width="92" height="92" loading="lazy" />
-          <div>
-            <h3>Dr. Paulo Renand da Silva Ramalho</h3>
-            <p class="oab">OAB/PI 22.759</p>
-            <p>Sócio do HRS Advocacia, com atuação dedicada ao Direito do Trabalho e Previdenciário.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="blk alt">
-      <div class="wrap">
+    <section class="secao">
+      <div class="col">
         <h2>Dúvidas comuns</h2>
-        <details>
-          <summary>Moro no interior. Vocês atendem a minha cidade?</summary>
-          <p>Sim. O atendimento é feito em todo o Piauí, Maranhão, Goiás e Distrito Federal. A conversa, o envio de documentos e a assinatura são feitos pelo celular, e os processos da Justiça do Trabalho tramitam de forma eletrônica.</p>
-        </details>
-        <details>
-          <summary>Preciso ir a um escritório?</summary>
-          <p>Não para começar. Você conversa pelo WhatsApp e envia os documentos por foto. Se o caso tiver audiência, o advogado explica como ela vai acontecer e o que você precisa levar.</p>
-        </details>
-        <details>
-          <summary>Ainda estou trabalhando. Posso conversar?</summary>
-          <p>Pode. Há situações em que a empresa descumpre o contrato, como atraso de salário ou falta de depósito do FGTS, e o trabalhador pode pedir o fim do contrato por culpa da empresa (rescisão indireta). Converse antes de pedir demissão.</p>
-        </details>
-        <details>
-          <summary>Pedi demissão. Tenho direito a alguma coisa?</summary>
-          <p>Sim. Mesmo no pedido de demissão há verbas devidas, como saldo de salário, férias vencidas e proporcionais com um terço e 13º proporcional. O que muda é que não há multa de 40% do FGTS nem seguro-desemprego.</p>
-        </details>
-        <details>
-          <summary>Trabalhei sem carteira assinada. Tenho como provar?</summary>
-          <p>Mensagens, áudios, fotos no local de trabalho, comprovantes de pagamento por Pix e testemunhas costumam ajudar. O advogado avalia quais provas existem no seu caso.</p>
-        </details>
+        <div class="duvidas">
+          <details>
+            <summary>Moro no interior. Vocês atendem a minha cidade?</summary>
+            <p>Sim. O atendimento é feito em todo o Piauí, Maranhão, Goiás e Distrito Federal. A conversa, o envio de documentos e a assinatura são feitos pelo celular, e os processos tramitam de forma eletrônica.</p>
+          </details>
+          <details>
+            <summary>Preciso ir a algum lugar?</summary>
+            <p>Não para começar. Se o caso tiver audiência, o advogado explica antes como ela vai acontecer e o que você precisa levar.</p>
+          </details>
+          <details>
+            <summary>Pedi demissão. Tenho direito a alguma coisa?</summary>
+            <p>Sim. Mesmo pedindo demissão há verbas devidas, como saldo de salário, férias vencidas e proporcionais com um terço e 13º proporcional. O que muda é que não há multa de 40% do FGTS nem seguro-desemprego.</p>
+          </details>
+          <details>
+            <summary>Trabalhei sem carteira assinada. Como provo?</summary>
+            <p>Mensagens, áudios, fotos no local de trabalho, comprovantes de Pix e testemunhas costumam ajudar. O advogado avalia quais provas existem no seu caso.</p>
+          </details>
+          <details>
+            <summary>Até quando posso entrar com a ação?</summary>
+            <p>Em regra, até 2 anos depois do fim do contrato, cobrando direitos dos últimos 5 anos (Constituição Federal, art. 7º, XXIX). Coloque a data da sua saída na conferência acima para ver a sua data.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="lp-foot">
-    <div class="wrap">
-      <strong>Holanda, Ramalho &amp; Sousa</strong>
-      <p>Advocacia &amp; Consultoria Jurídica · Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal<br /><a href="/index.html">hrsadvocacia.adv.br</a></p>
-      <p>OAB/PI 22.759 · OAB/PI 8.815 · OAB/GO 76.478</p>
+  <footer class="rodape">
+    <div class="col">
+      <strong>Holanda, Ramalho &amp; Sousa Advocacia e Consultoria Jurídica</strong>
+      <p>Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal.</p>
+      <p>Paulo Renand da Silva Ramalho, OAB/PI 22.759 (responsável). Aluísio Henrique de Holanda Filho, OAB/PI 8.815. Adrielly Sousa Oliveira, OAB/GO 76.478. <a href="https://cna.oab.org.br/" target="_blank" rel="noopener">Consultar inscrição na OAB</a>.</p>
       <p>Conteúdo de caráter exclusivamente informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021. As informações não constituem promessa de resultado. Cada caso é analisado conforme suas particularidades.</p>
-      <p><strong style="display:inline;font-family:inherit;font-size:inherit;color:#fff">Aviso de segurança:</strong> escritório de advocacia privado, sem vínculo com o INSS, a Caixa, tribunais ou qualquer órgão público. Não pedimos senhas, códigos, dados bancários nem pagamento antecipado. Nosso WhatsApp oficial é (86) 98806-4858.</p>
-      <p class="footer-seguranca">Advogado responsável: Paulo Renand da Silva Ramalho, OAB/PI 22.759 · <a href="https://cna.oab.org.br/" target="_blank" rel="noopener">Consultar inscrição na OAB</a><br /><a href="mailto:advocaciahrseconsultoria@gmail.com">advocaciahrseconsultoria@gmail.com</a> · <a href="/privacidade.html">Política de Privacidade</a></p>
+      <p>Aviso de segurança: escritório de advocacia privado, sem vínculo com o INSS, a Caixa, tribunais ou qualquer órgão público. Não pedimos senhas, códigos, dados bancários nem pagamento antecipado. Nosso WhatsApp oficial é (86) 98806-4858.</p>
+      <p class="links"><a href="mailto:advocaciahrseconsultoria@gmail.com">advocaciahrseconsultoria@gmail.com</a><a href="/index.html">hrsadvocacia.adv.br</a><a href="/privacidade.html">Política de Privacidade</a></p>
     </div>
   </footer>
 
   <div class="barra" id="barra">
-    <a class="btn-wa js-wa" data-ponto="barra" href="https://wa.me/5586988064858" target="_blank" rel="noopener">Falar com o advogado pelo WhatsApp</a>
+    <a class="btn-wa js-wa" data-ponto="barra" href="https://wa.me/5586988064858" target="_blank" rel="noopener">Falar com o advogado no WhatsApp</a>
   </div>
 
   <script>
@@ -241,40 +340,139 @@
     'use strict';
     var WHATSAPP = '5586988064858';   // número que recebe os contatos desta página
     var CAMPANHA = 'trabalhista';     // vai na etiqueta [origem: ...]
-    var form = document.getElementById('formSituacao');
-    var quando = document.getElementById('quando');
-    var aviso = document.getElementById('avisoPrazo');
 
-    function origem() {
-      return (window.HRS && window.HRS.origem) ? window.HRS.origem() : 'direto';
+    // Regras gerais por tipo de saída: 1 = devido, 0 = não se aplica, texto = devido com observação.
+    var ITENS = [
+      { id: 'saldo',  nome: 'Saldo de salário', nota: 'Os dias trabalhados no último mês',
+        regra: { semjusta: 1, justa: 1, demissao: 1, acordo: 1 } },
+      { id: 'aviso',  nome: 'Aviso prévio', nota: 'Trabalhado ou pago em dinheiro',
+        regra: { semjusta: 1, justa: 0, demissao: 0, acordo: 'Pela metade, se foi pago em dinheiro' } },
+      { id: 'ferias', nome: 'Férias com 1/3', nota: 'Vencidas e proporcionais',
+        regra: { semjusta: 1, justa: 'Na justa causa, só as férias vencidas', demissao: 1, acordo: 1 } },
+      { id: 'decimo', nome: '13º proporcional', nota: 'Os meses trabalhados no ano',
+        regra: { semjusta: 1, justa: 0, demissao: 1, acordo: 1 } },
+      { id: 'fgts',   nome: 'FGTS depositado todo mês', nota: 'Confira no app FGTS da Caixa',
+        regra: { semjusta: 1, justa: 1, demissao: 1, acordo: 1 } },
+      { id: 'multa',  nome: 'Multa de 40% do FGTS', nota: 'Depositada pela empresa na conta do FGTS',
+        regra: { semjusta: 1, justa: 0, demissao: 0, acordo: 'No acordo, a multa é de 20%' } },
+      { id: 'seguro', nome: 'Guias do seguro-desemprego', nota: 'Para quem preenche os requisitos',
+        regra: { semjusta: 1, justa: 0, demissao: 0, acordo: 0 } }
+    ];
+    var MOTIVOS = {
+      semjusta: 'fui mandado embora sem justa causa', justa: 'fui mandado embora por justa causa',
+      demissao: 'pedi demissão', acordo: 'fizemos acordo para eu sair', outro: 'outra situação'
+    };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var lista = $('itens'), motivo = $('motivo'), saida = $('saida');
+    var mexeu = false;
+
+    ITENS.forEach(function (it) {
+      var li = document.createElement('li');
+      li.className = 'item'; li.id = 'item-' + it.id;
+      li.innerHTML = '<label><span class="nome">' + it.nome + '<span class="nota">' + it.nota + '</span></span>' +
+        '<input type="checkbox" value="' + it.id + '" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label>';
+      lista.appendChild(li);
+    });
+
+    function regraDe(it) {
+      var m = motivo.value;
+      return (!m || m === 'outro') ? 1 : it.regra[m];
     }
 
-    function montarMensagem(ponto) {
-      var marcadas = Array.prototype.map.call(form.querySelectorAll('input[name="s"]:checked'), function (i) { return i.value; });
-      var nome = (document.getElementById('nome').value || '').trim();
-      var estado = document.getElementById('estado').value;
-      var cidade = (document.getElementById('cidade').value || '').trim();
-      var fim = quando.value;
-      var linhas = ['Olá! Vim pela página trabalhista do HRS Advocacia.'];
-      if (nome) linhas.push('Meu nome é ' + nome + '.');
-      if (marcadas.length) {
-        linhas.push('', 'O que aconteceu:');
-        marcadas.forEach(function (m) { linhas.push('• ' + m); });
+    function situacao() {
+      var recebi = [], faltou = [];
+      ITENS.forEach(function (it) {
+        if (regraDe(it) === 0) return;
+        (lista.querySelector('input[value="' + it.id + '"]').checked ? recebi : faltou).push(it);
+      });
+      return { recebi: recebi, faltou: faltou };
+    }
+
+    function atualizarRecibo() {
+      ITENS.forEach(function (it) {
+        var r = regraDe(it), li = $('item-' + it.id), box = li.querySelector('input');
+        li.classList.toggle('nao-se-aplica', r === 0);
+        box.disabled = r === 0;
+        if (r === 0) box.checked = false;
+        li.querySelector('.nota').textContent = r === 0 ? 'Não se aplica a esse tipo de saída' : (typeof r === 'string' ? r : it.nota);
+      });
+      if (!mexeu) return;
+      var n = situacao().faltou.length, carimbo = $('carimbo'), texto, classe;
+      if (n === 0) {
+        texto = 'Tudo marcado'; classe = 'ok';
+        $('resumo').textContent = 'Se você acha que algum valor veio menor, vale conversar mesmo assim.';
       } else {
-        linhas.push('Gostaria de falar com um advogado trabalhista sobre o meu caso.');
+        texto = 'Faltou ' + n + (n === 1 ? ' item' : ' itens'); classe = '';
+        $('resumo').textContent = 'Os itens sem marca vão na mensagem. O advogado confere se eram devidos no seu caso.';
       }
-      if (fim) linhas.push('', 'Fim do contrato: ' + fim);
-      var local = [cidade, estado].filter(Boolean).join(' – ');
-      if (local) linhas.push('Local de trabalho: ' + local);
+      if (carimbo.textContent !== texto) {
+        carimbo.textContent = texto;
+        carimbo.className = 'carimbo ' + classe;
+        void carimbo.offsetWidth; // reinicia a batida do carimbo
+        carimbo.className = 'carimbo on ' + classe;
+      }
+    }
+
+    function somarDias(d, n) { var r = new Date(d); r.setDate(r.getDate() + n); return r; }
+    function somarAnos(d, n) { var r = new Date(d); r.setFullYear(r.getFullYear() + n); return r; }
+    function br(d) { return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+    function lerData() {
+      if (!saida.value) return null;
+      var p = saida.value.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+      return (isNaN(d) || +p[0] < 1990) ? null : d;
+    }
+
+    function atualizarPrazos() {
+      var ul = $('datas'), d = lerData();
+      if (!d) { ul.hidden = true; ul.innerHTML = ''; return; }
+      var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      var pagar = somarDias(d, 10), acao = somarAnos(d, 2), linhas = [];
+      linhas.push('<li>Prazo da empresa para pagar o acerto<strong>' + br(pagar) + '</strong>' +
+        (hoje > pagar && mexeu && situacao().faltou.length ? '<em>Esse prazo já passou. O atraso dá direito a multa de um salário (CLT, art. 477, § 8º).</em>' : '') + '</li>');
+      if (motivo.value === 'semjusta') {
+        linhas.push('<li>Janela para pedir o seguro-desemprego<strong>' + br(somarDias(d, 7)) + ' a ' + br(somarDias(d, 120)) + '</strong></li>');
+      }
+      linhas.push('<li>Prazo para entrar com a ação, em regra<strong>' + br(acao) + '</strong>' +
+        (hoje > acao ? '<em>Pela conta simples, os 2 anos já passaram. Fale com o advogado mesmo assim: o aviso prévio pode mudar a data.</em>' : '') + '</li>');
+      ul.innerHTML = linhas.join('');
+      ul.hidden = false;
+    }
+
+    function mudou() { mexeu = true; atualizarRecibo(); atualizarPrazos(); }
+    lista.addEventListener('change', mudou);
+    motivo.addEventListener('change', mudou);
+    saida.addEventListener('change', atualizarPrazos);
+    saida.addEventListener('input', atualizarPrazos);
+    atualizarRecibo();
+
+    /* ---------- Mensagem do WhatsApp ---------- */
+    function origem() { return (window.HRS && window.HRS.origem) ? window.HRS.origem() : 'direto'; }
+
+    function montarMensagem(a) {
+      var ponto = a.getAttribute('data-ponto');
+      var linhas = ['Olá! Vim pela página trabalhista do HRS Advocacia.'];
+      var nome = ($('nome').value || '').trim();
+      if (nome) linhas.push('Meu nome é ' + nome + '.');
+      if (ponto === 'assunto') {
+        linhas.push(a.getAttribute('data-assunto'));
+      } else if (mexeu) {
+        var s = situacao(), d = lerData();
+        if (motivo.value) linhas.push('', 'Como foi a saída: ' + MOTIVOS[motivo.value]);
+        if (d) linhas.push('Saí da empresa em: ' + br(d));
+        if (s.faltou.length) { linhas.push('', 'Não recebi:'); s.faltou.forEach(function (it) { linhas.push('• ' + it.nome); }); }
+        if (s.recebi.length) { linhas.push('', 'Recebi:'); s.recebi.forEach(function (it) { linhas.push('• ' + it.nome); }); }
+      } else {
+        linhas.push('Quero falar com um advogado trabalhista sobre o meu caso.');
+      }
+      var local = [($('cidade').value || '').trim(), $('estado').value].filter(Boolean).join(' – ');
+      if (local) linhas.push('', 'Local de trabalho: ' + local);
       linhas.push('', '[origem: ' + origem() + ' · ' + CAMPANHA + ' · ' + ponto + ']');
       return linhas.join('\n');
     }
 
-    // Monta o link na hora do toque (funciona também sem JS: o href padrão abre o WhatsApp).
     Array.prototype.forEach.call(document.querySelectorAll('.js-wa'), function (a) {
-      function atualizar() {
-        a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(montarMensagem(a.getAttribute('data-ponto')));
-      }
+      function atualizar() { a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(montarMensagem(a)); }
       a.addEventListener('pointerdown', atualizar);
       a.addEventListener('focus', atualizar);
       a.addEventListener('click', function () {
@@ -284,14 +482,10 @@
       atualizar();
     });
 
-    quando.addEventListener('change', function () {
-      aviso.classList.toggle('on', quando.value === 'Há mais de 2 anos');
-    });
-
-    // Barra fixa só aparece quando nenhum dos botões principais está na tela.
-    var barra = document.getElementById('barra');
-    var alvos = [document.querySelector('.hero .btn-wa'), document.querySelector('#formSituacao')];
-    if ('IntersectionObserver' in window && barra && alvos[0] && alvos[1]) {
+    /* ---------- Barra fixa: aparece só quando nenhum botão principal está na tela ---------- */
+    var barra = $('barra');
+    var alvos = [document.querySelector('.abertura .btn-wa'), $('recibo')];
+    if ('IntersectionObserver' in window && barra) {
       var visiveis = new Set();
       var obs = new IntersectionObserver(function (es) {
         es.forEach(function (e) { e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target); });

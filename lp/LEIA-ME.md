@@ -19,7 +19,7 @@ Use sempre o link do canal. É a etiqueta UTM que diz de onde veio cada conversa
 | Instagram patrocinado | `https://hrsadvocacia.adv.br/lp/trabalhista/?utm_source=instagram&utm_medium=pago&utm_campaign=rescisao-out26` |
 | Instagram bio / stories | `https://hrsadvocacia.adv.br/lp/trabalhista/?utm_source=instagram&utm_medium=organico&utm_campaign=bio` |
 | TikTok Ads | `https://hrsadvocacia.adv.br/lp/trabalhista/?utm_source=tiktok&utm_medium=pago&utm_campaign=rescisao-out26` |
-| Google Ads (URL final) | `https://hrsadvocacia.adv.br/lp/trabalhista/?utm_source=google&utm_medium=cpc&utm_campaign=trabalhista` |
+| Google Ads (URL final) | `https://hrsadvocacia.adv.br/trabalhista/` (página geral, desde 01/12/2026 — o Google já acrescenta o gclid; a página de rescisão fica para Instagram/TikTok) |
 | Perfil Google — Timon | `https://hrsadvocacia.adv.br/lp/trabalhista/?utm_source=google&utm_medium=perfil&utm_campaign=gbp-timon` |
 
 Ao trocar o criativo ou o mês, troque só o `utm_campaign` (ex.: `rescisao-nov26`).
@@ -43,3 +43,11 @@ Na planilha de funil, registre cada conversa com a etiqueta, o sócio responsáv
 - **Custo por contrato** = gasto ÷ contratos.
 
 Regra de decisão sugerida para o teste de 14 dias: o canal continua se gerar conversa qualificada; criativo com cliques e sem mensagem indica problema na página ou no público, não no anúncio.
+
+## Página trabalhista geral — `/trabalhista/`
+
+Página de serviço (indexada no Google, entra no sitemap) e destino da campanha "Trabalhista - Pesquisa" do Google Ads desde 01/12/2026.
+
+- Não cita cidades nem endereço de escritório físico: diz "Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal".
+- O formulário pergunta estado e cidade, que vão na mensagem do WhatsApp. A etiqueta sai como `[origem: google/ads · trabalhista · topo]`.
+- Mesmo número de WhatsApp (`5586988064858`) e mesma conversão "Contato WhatsApp" das outras páginas (via `/rastreamento.js`).

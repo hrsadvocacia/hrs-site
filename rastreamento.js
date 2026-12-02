@@ -138,9 +138,24 @@ window.HRS_RASTREAMENTO = window.HRS_RASTREAMENTO || {
 
   /* Qualquer link de WhatsApp do site conta como contato.
      As landing pages marcam os próprios botões com .js-wa e registram sozinhas. */
+  /* Link de WhatsApp sem texto ganha uma mensagem pronta com a origem,
+     para a conversa chegar dizendo de onde a pessoa veio. */
+  function comMensagem(a) {
+    try {
+      if (/[?&]text=/.test(a.getAttribute('href') || '')) return;
+      var area = (document.body && document.body.getAttribute('data-area')) || 'geral';
+      var pagina = location.pathname.replace(/index\.html$/, '') || '/';
+      var msg = 'Olá! Vim pelo site do HRS Advocacia e quero falar sobre o meu caso.\n\n' +
+        '[origem: ' + ORIGEM + ' · ' + area + ' · ' + pagina + ']';
+      var href = a.getAttribute('href');
+      a.setAttribute('href', href + (href.indexOf('?') > -1 ? '&' : '?') + 'text=' + encodeURIComponent(msg));
+    } catch (e) { /* nunca bloqueia o contato */ }
+  }
+
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"]') : null;
     if (!a || a.classList.contains('js-wa')) return;
+    comMensagem(a);
     registrarContato({ area: (document.body && document.body.getAttribute('data-area')) || 'geral' });
   }, true);
 

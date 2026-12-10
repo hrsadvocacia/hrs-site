@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema HRS Advocacia</title>
+<meta name="claude:search" content="Sistema interno de gestão de escritório de advocacia, versão de teste com dados fictícios. A pessoa entra com login, navega por um menu lateral e cadastra, busca, filtra e edita clientes por área do direito, origem e advogado responsável. Tema escuro azul-marinho com dourado, parecido com um CRM jurídico.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-painel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-clientes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></symbol>
+  <symbol id="i-processos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.2 3.2 0 0 0 6 0zM19 7l-3 7a3.2 3.2 0 0 0 6 0z"/></symbol>
+  <symbol id="i-prazos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13.5v3l2 1.2"/></symbol>
+  <symbol id="i-docs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-procuracao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-whats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></symbol>
+  <symbol id="i-comissao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.5-1-1.6-1.6-3-1.6-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.5 0 1.3-1.3 2.2-3 2.2-1.5 0-2.7-.7-3.1-1.8M12 6v1.6M12 16.5V18"/></symbol>
+  <symbol id="i-metas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-usuarios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-config" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-sair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-balanca" viewBox="0 0 40 40" fill="none" stroke="#c9a84c" stroke-width="2"><path d="M20 6v28M12 34h16M8 12h24M20 6l-1.5 2h3z"/><path d="M8 12l-5 10a5.2 5.2 0 0 0 10 0zM32 12l-5 10a5.2 5.2 0 0 0 10 0z"/></symbol>
+</svg>
+
+<div class="teste">Versão de teste: os clientes são fictícios e o que você salvar fica só neste aparelho. <button type="button" id="restaurar">Restaurar exemplos</button></div>
+
+<!-- LOGIN -->
+<section class="login" id="tela-login">
+  <form id="form-login" novalidate>
+    <div class="marca"><svg width="40" height="40"><use href="#i-balanca"/></svg><div><b>HRS</b><small>Advocacia &amp; Consultoria Jurídica</small></div></div>
+    <h1>Entrar no sistema</h1>
+    <p>Acesso restrito à equipe do escritório.</p>
+    <div class="campo"><label for="login-email">E-mail</label><input class="in" id="login-email" type="email" autocomplete="username" required></div>
+    <div class="campo"><label for="login-senha">Senha</label><input class="in" id="login-senha" type="password" autocomplete="current-password" required></div>
+    <p class="msg-erro oculto" id="login-erro"></p>
+    <button class="bt ouro" type="submit">Entrar</button>
+    <p class="dica">Nesta versão de teste, qualquer e-mail e senha entram.</p>
+  </form>
+</section>
+
+<!-- SISTEMA -->
+<div class="app oculto" id="tela-app">
+  <aside class="lado" id="lado" aria-label="Menu">
+    <div class="marca"><svg width="36" height="36"><use href="#i-balanca"/></svg><div><b>HRS</b><small>Advocacia</small></div></div>
+    <nav id="menu"></nav>
+    <div class="rodape-lado"><span class="av" id="eu-av"></span><div><span id="eu-nome"></span><br><small id="eu-email"></small></div><button class="sair" id="sair" type="button" title="Sair" aria-label="Sair"><svg width="20" height="20"><use href="#i-sair"/></svg></button></div>
+  </aside>
+  <div>
+    <header class="topo">
+      <button class="ham" id="abrir-menu" type="button" aria-label="Abrir menu"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
+      <div class="marca"><div><b>HRS</b></div></div>
+      <span class="av" id="eu-av2"></span>
+    </header>
+    <main class="principal" id="principal"></main>
+  </div>
+</div>
+
+<div id="camada"></div>
+<script src="app.js"></script>
+</body>
+</html>

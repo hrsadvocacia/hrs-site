@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /sistema/
 Allow: /
 
 Sitemap: https://hrsadvocacia.adv.br/sitemap.xml

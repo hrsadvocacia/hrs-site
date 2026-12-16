@@ -1,5 +1,7 @@
 # Instagram — Fim da escala 6x1 (16/12/2026)
 
+Conteúdo: carrossel do feed (7 imagens) + 3 stories.
+
 Carrossel de 7 imagens, 1080 × 1350 (formato 4:5 do feed), com fotos reais de trabalhadores (Pexels) e do Dr. Paulo. Publicar na ordem: `slide-1.png` a `slide-7.png`.
 
 Para editar o texto: abrir `carrossel.html`, alterar e gerar as imagens de novo com
@@ -33,6 +35,30 @@ Conteúdo informativo. Cada caso deve ser analisado individualmente.
 ## Link da bio (com rastreamento)
 
 https://hrsadvocacia.adv.br/post-escala-6x1-comeca-hoje.html?utm_source=instagram&utm_medium=organico&utm_campaign=fim-6x1-dez26
+
+## Stories (3 telas, 1080 × 1920)
+
+Postar no mesmo dia do carrossel, de preferência logo depois dele. As figurinhas são colocadas no próprio Instagram, nos espaços vazios deixados para elas.
+
+**Story 1 — `story-1.png`** (gancho)
+- Figurinha de **enquete**, logo abaixo de "E a sua escala, já mudou?":
+  - Pergunta: deixar em branco (a pergunta já está na imagem) ou "Já mudou?"
+  - Opções: **"Já tenho 2 folgas"** / **"Ainda trabalho 6x1"**
+
+**Story 2 — `story-2.png`** (resumo)
+- Opcional: figurinha de **menção ao post** do carrossel (compartilhar o post no story) ou só deixar como está.
+
+**Story 3 — `story-3.png`** (chamada)
+- Figurinha de **link** no espaço vazio entre o texto e o nome do Dr. Paulo:
+  - Texto da figurinha: **FALAR NO WHATSAPP**
+  - Link (abre o WhatsApp com a mensagem pronta e a origem marcada):
+    `https://wa.me/5586988064858?text=Ol%C3%A1%21%20Vi%20o%20story%20de%20voc%C3%AAs%20sobre%20o%20fim%20da%20escala%206x1%20e%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20minha%20escala.%0A%5Borigem%3A%20instagram/story/fim-6x1-dez26%5D`
+  - Alternativa, se preferir levar para o site (o rastreamento de origem do site registra a visita):
+    `https://hrsadvocacia.adv.br/post-escala-6x1-comeca-hoje.html?utm_source=instagram&utm_medium=story&utm_campaign=fim-6x1-dez26`
+
+Depois de postar, salvar os 3 stories num destaque chamado **"6x1"** ou **"Trabalhista"**.
+
+Para editar: alterar `stories.html` e gerar de novo com `node render-stories.cjs "$PWD/stories.html" "$PWD"` (dentro desta pasta).
 
 ## Texto alternativo (acessibilidade)
 

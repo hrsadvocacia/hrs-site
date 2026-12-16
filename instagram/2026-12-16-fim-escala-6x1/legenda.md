@@ -26,7 +26,7 @@ Arraste para ver o que muda na prática, as próximas datas e o que conferir já
 A sua escala não mudou? Fale com a nossa equipe trabalhista pelo WhatsApp (86) 98806-4858 ou pelo link na bio.
 
 Dr. Paulo Renand da Silva Ramalho · OAB/PI 22.759
-HRS Advocacia & Consultoria Jurídica · Teresina, Timon e Goiânia
+HRS Advocacia & Consultoria Jurídica · Atendimento em todo o Brasil
 
 Conteúdo informativo. Cada caso deve ser analisado individualmente.
 

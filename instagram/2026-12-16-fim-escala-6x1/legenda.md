@@ -1,6 +1,6 @@
 # Instagram — Fim da escala 6x1 (16/12/2026)
 
-Carrossel de 7 imagens, 1080 × 1350 (formato 4:5 do feed). Publicar na ordem: `slide-1.png` a `slide-7.png`.
+Carrossel de 7 imagens, 1080 × 1350 (formato 4:5 do feed), com fotos reais de trabalhadores (Pexels) e do Dr. Paulo. Publicar na ordem: `slide-1.png` a `slide-7.png`.
 
 Para editar o texto: abrir `carrossel.html`, alterar e gerar as imagens de novo com
 `node render.cjs "$PWD/carrossel.html" "$PWD"` (dentro desta pasta).
@@ -36,10 +36,24 @@ https://hrsadvocacia.adv.br/post-escala-6x1-comeca-hoje.html?utm_source=instagra
 
 ## Texto alternativo (acessibilidade)
 
-1. Capa com o Dr. Paulo Renand e o título "É hoje: a escala 6x1 chegou ao fim", 16 de dezembro de 2026.
-2. O que passa a valer: duas folgas, 42 horas semanais, salário mantido e fim das cláusulas coletivas contrárias.
-3. Antes e agora: 6x1 vira 5x2, 1 folga vira 2, 44h vira 42h, divisor 220 vira 210.
-4. Próximas datas: 16/12/2026, 16/10/2027 (terceirizados do poder público) e 16/12/2027 (40 horas).
-5. Exemplo com salário de R$ 2.200: hora normal de R$ 10,00 para R$ 10,48; hora extra de R$ 15,00 para R$ 15,71.
+1. Trabalhadora de avental, de olhos fechados e mão na testa, com cara de cansaço. Título: "A escala 6x1 chegou ao fim", hoje, 16 de dezembro.
+2. Repositor arrumando prateleiras de supermercado. O que passa a valer: duas folgas, 42 horas semanais e salário mantido.
+3. A mesma trabalhadora cansada ("até ontem", em preto e branco) e sorrindo ("a partir de hoje"). Comparação: 6x1 vira 5x2, 1 folga vira 2, 44h vira 42h, divisor 220 vira 210.
+4. Próximas datas: 16/12/2026, 16/10/2027 (terceirizados do poder público) e 16/12/2027 (40 horas). Profissional de saúde cansada ao lado do aviso sobre a escala 12x36.
+5. Trabalhador de depósito ao fundo. Exemplo com salário de R$ 2.200: hora normal de R$ 10,00 para R$ 10,48; hora extra de R$ 15,00 para R$ 15,71.
 6. Checklist do que conferir nesta semana.
 7. Dr. Paulo Renand com o WhatsApp (86) 98806-4858.
+
+## Fotos
+
+Fotos de banco de imagens do Pexels (licença do Pexels: uso comercial gratuito, sem obrigação de crédito). Ficam em `fotos/`, com o número da foto no Pexels como nome do arquivo:
+
+| Arquivo | Onde aparece | Página no Pexels |
+|---|---|---|
+| `3801394.jpg` | Capa e slide 3 (até ontem) | https://www.pexels.com/photo/3801394/ (Andrea Piacquadio) |
+| `3800577.jpg` | Slide 3 (a partir de hoje) | https://www.pexels.com/photo/3800577/ (Andrea Piacquadio) |
+| `40240972.jpg` | Slide 2 | https://www.pexels.com/photo/40240972/ (Khaya Motsa) |
+| `4270360.jpg` | Slide 4 | https://www.pexels.com/photo/4270360/ (Cedric Fauntleroy) |
+| `4483943.jpg` | Slide 5 (fundo) | https://www.pexels.com/photo/4483943/ |
+
+Os créditos vêm da busca na web, não das próprias páginas, que bloqueiam acesso automático. A licença do Pexels proíbe mostrar pessoas identificáveis de forma ofensiva ou em situação que as prejudique. Aqui o uso é ilustrativo (cansaço no trabalho), mas vale conferir as páginas antes de publicar. A foto do Dr. Paulo é do próprio escritório (`paulo.jpg`, na raiz do site).

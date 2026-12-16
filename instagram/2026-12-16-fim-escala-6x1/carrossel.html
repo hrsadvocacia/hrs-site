@@ -59,7 +59,7 @@
   .cmp .to { display:flex; align-items:center; justify-content:center; font-size:46px; color:var(--gold); }
 
   /* timeline */
-  .tl { margin-top:64px; position:relative; padding-left:70px; display:flex; flex-direction:column; gap:54px; }
+  .tl { margin-top:52px; position:relative; padding-left:70px; display:flex; flex-direction:column; gap:40px; }
   .tl:before { content:''; position:absolute; left:20px; top:20px; bottom:30px; width:3px; background:linear-gradient(var(--gold), rgba(201,168,76,.15)); }
   .st { position:relative; }
   .st:before { content:''; position:absolute; left:-62px; top:12px; width:28px; height:28px; border-radius:50%; background:var(--bg); border:4px solid var(--gold); }
@@ -100,34 +100,62 @@
   .sign { margin-top:30px; font-size:21px; letter-spacing:2px; color:#a8c0e0; line-height:1.6; }
   .sign b { color:#fff; font-weight:600; }
   .disc { position:absolute; left:92px; right:92px; bottom:46px; font-size:16px; line-height:1.5; color:#7f93b5; }
+
+  /* fotos */
+  .bg { position:absolute; inset:0; background-size:cover; background-repeat:no-repeat; }
+  .cv-shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(15,30,56,.7) 0%, rgba(15,30,56,0) 24%, rgba(15,30,56,0) 38%, rgba(15,30,56,.82) 62%, rgba(15,30,56,.97) 80%, #0f1e38 100%); }
+  .cv-body { position:absolute; left:80px; right:80px; bottom:150px; }
+  .cv-body h1 { font-size:112px; color:#fff; margin-top:34px; text-shadow:0 4px 30px rgba(0,0,0,.35); }
+  .cv-body h1 em { font-style:normal; color:var(--gold); }
+  .cv-body .sub { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:44px; line-height:1.3; color:#e3ebf7; margin-top:26px; }
+  .cv-foot { position:absolute; left:80px; right:80px; bottom:66px; display:flex; justify-content:space-between; align-items:center; }
+  .cv-foot .pg { font-family:'Cinzel',serif; color:var(--gold); letter-spacing:3px; font-size:19px; }
+  .band { position:absolute; left:0; right:0; top:0; height:430px; background-size:cover; }
+  .band:after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(15,30,56,.25), rgba(15,30,56,0) 40%, rgba(244,248,255,0) 70%, var(--bg) 100%); }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:44px; }
+  .duo .ph { height:400px; background-size:cover; position:relative; }
+  .duo .ph.a { filter:grayscale(1) brightness(.8); border:1.5px solid rgba(168,192,224,.3); }
+  .duo .ph.b { border:3px solid var(--gold); }
+  .duo .ph span { position:absolute; left:0; bottom:0; padding:12px 18px; font-size:20px; font-weight:800; letter-spacing:5px; text-transform:uppercase; }
+  .duo .ph.a span { background:rgba(15,30,56,.85); color:#c9d6ea; }
+  .duo .ph.b span { background:var(--gold); color:var(--navy-dark); }
+  .rows { display:grid; grid-template-columns:1fr 70px 1fr; row-gap:16px; margin-top:28px; }
+  .rows .cell { padding:16px 16px; }
+  .rows .cell b { font-size:50px; }
+  .rows .cell span { font-size:17px; margin-top:4px; }
+  .rows .to { display:flex; align-items:center; justify-content:center; font-size:40px; color:var(--gold); }
+  .pcard { display:flex; margin-top:50px; background:var(--navy); color:#fff; }
+  .pcard .ph { flex:none; width:300px; background-size:cover; }
+  .pcard div.t { padding:34px 36px; font-size:26px; line-height:1.45; font-weight:500; }
+  .pcard b { color:var(--gold); }
+  .photo-dark { position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,30,56,.93) 0%, rgba(15,30,56,.86) 50%, rgba(15,30,56,.95) 100%); }
 </style>
 </head>
 <body>
 
 <!-- 1. CAPA -->
-<section class="slide dark cover" id="s1">
-  <div class="cover-photo"></div>
-  <div class="cover-shade"></div>
-  <div class="pad">
-    <div class="brand"><span class="box">HRS</span><span class="txt">Advocacia &amp;<br>Consultoria Jurídica</span></div>
-    <div style="margin-top:150px"><span class="stamp"><span class="dot"></span>16 de dezembro de 2026</span></div>
-    <h1>É hoje: a escala <em>6x1</em> chegou ao fim</h1>
+<section class="slide" id="s1" style="background:#0f1e38">
+  <div class="bg" style="background-image:url('fotos/3801394.jpg');background-position:46% 0;background-size:auto 1080px;top:0;height:1080px;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)"></div>
+  <div class="cv-shade"></div>
+  <div class="pad"><div class="brand"><span class="box">HRS</span><span class="txt" style="color:#e3ebf7">Advocacia &amp;<br>Consultoria Jurídica</span></div></div>
+  <div class="cv-body">
+    <span class="stamp"><span class="dot"></span>Hoje · 16 de dezembro</span>
+    <h1>A escala <em>6x1</em> chegou ao fim</h1>
     <p class="sub">Duas folgas por semana, até 42 horas e o mesmo salário.</p>
   </div>
-  <div class="foot"><span class="swipe">Arraste para entender <span class="arr">→</span></span><span class="pg">1/7</span></div>
+  <div class="cv-foot"><span class="swipe">Arraste para entender <span class="arr">→</span></span><span class="pg">1/7</span></div>
 </section>
 
 <!-- 2. O QUE MUDA -->
 <section class="slide light" id="s2">
-  <div class="pad">
+  <div class="band" style="background-image:url('fotos/40240972.jpg');background-position:30% 40%"></div>
+  <div class="pad" style="padding-top:432px">
     <p class="label">A partir de hoje</p>
-    <h2 style="font-size:78px;margin-top:22px">O que passa a valer</h2>
-    <div class="rule" style="margin-top:34px"></div>
-    <div class="items">
-      <div class="item"><div class="big">2<small>folgas</small></div><div><h3>Dois dias de descanso</h3><p>Repouso semanal remunerado de 2 dias, um deles de preferência no domingo.</p></div></div>
-      <div class="item"><div class="big">42h<small>por semana</small></div><div><h3>Jornada menor</h3><p>O limite cai de 44 para 42 horas semanais, mantidas as 8 horas por dia.</p></div></div>
-      <div class="item"><div class="big">R$<small>mantido</small></div><div><h3>Mesmo salário</h3><p>A redução da jornada não pode diminuir o salário nem o piso da categoria.</p></div></div>
-      <div class="item"><div class="big">§<small>convenções</small></div><div><h3>Regras coletivas</h3><p>Cláusulas de acordos e convenções que contrariem as novas regras perdem efeito.</p></div></div>
+    <h2 style="font-size:70px;margin-top:16px">O que passa a valer</h2>
+    <div class="items" style="margin-top:40px;gap:22px">
+      <div class="item" style="padding:26px 40px"><div class="big" style="font-size:84px">2<small>folgas</small></div><div><h3>Dois dias de descanso</h3><p>Repouso semanal remunerado de 2 dias, um deles de preferência no domingo.</p></div></div>
+      <div class="item" style="padding:26px 40px"><div class="big" style="font-size:84px">42h<small>por semana</small></div><div><h3>Jornada menor</h3><p>O limite cai de 44 para 42 horas semanais, mantidas as 8 horas por dia.</p></div></div>
+      <div class="item" style="padding:26px 40px"><div class="big" style="font-size:84px">R$<small>mantido</small></div><div><h3>Mesmo salário</h3><p>A redução da jornada não pode diminuir o salário nem o piso da categoria.</p></div></div>
     </div>
   </div>
   <div class="foot"><span>Emenda Constitucional nº 141/2026</span><span class="pg">2/7</span></div>
@@ -135,19 +163,21 @@
 
 <!-- 3. ANTES x AGORA -->
 <section class="slide dark" id="s3">
-  <div class="pad">
+  <div class="pad" style="padding-top:84px">
     <p class="label">Antes × agora</p>
-    <h2 style="font-size:78px;margin-top:22px">Na prática, muda assim</h2>
-    <div class="rule" style="margin-top:34px"></div>
-    <div class="cmp">
-      <div class="hd a">Até ontem</div><div></div><div class="hd b">A partir de hoje</div>
+    <h2 style="font-size:66px;margin-top:16px">Na prática, muda assim</h2>
+    <div class="duo">
+      <div class="ph a" style="background-image:url('fotos/3801394.jpg');background-position:47% 20%;background-size:auto 520px"><span>Até ontem</span></div>
+      <div class="ph b" style="background-image:url('fotos/3800577.jpg');background-position:28% 20%;background-size:auto 560px"><span>A partir de hoje</span></div>
+    </div>
+    <div class="rows">
       <div class="cell a"><b>6x1</b><span>escala padrão</span></div><div class="to">→</div><div class="cell b"><b>5x2</b><span>escala padrão</span></div>
       <div class="cell a"><b>1 folga</b><span>por semana</span></div><div class="to">→</div><div class="cell b"><b>2 folgas</b><span>por semana</span></div>
       <div class="cell a"><b>44h</b><span>por semana</span></div><div class="to">→</div><div class="cell b"><b>42h</b><span>por semana</span></div>
       <div class="cell a"><b>220h</b><span>divisor do mês</span></div><div class="to">→</div><div class="cell b"><b>210h</b><span>divisor do mês</span></div>
     </div>
   </div>
-  <div class="foot"><span>Já trabalha 40h ou menos? As 2 folgas também valem.</span><span class="pg">3/7</span></div>
+  <div class="foot" style="bottom:52px"><span>Já trabalha 40h ou menos? As 2 folgas também valem.</span><span class="pg">3/7</span></div>
 </section>
 
 <!-- 4. LINHA DO TEMPO -->
@@ -161,13 +191,15 @@
       <div class="st"><span class="dt">16/10/2027</span><p>Prazo final para os contratos de terceirização com o poder público se adaptarem.</p></div>
       <div class="st"><span class="dt">16/12/2027</span><p>A jornada máxima cai para 40 horas semanais, de forma definitiva.</p></div>
     </div>
-    <div class="tip" style="margin-top:64px"><b>Trabalha em 12x36 ou outra escala especial?</b> Ela pode continuar, se estiver prevista em acordo ou convenção coletiva e garantir, na média do mês, duas folgas por semana.</div>
+    <div class="pcard"><div class="ph" style="background-image:url('fotos/4270360.jpg');background-position:50% 30%"></div><div class="t"><b>Trabalha em 12x36 ou outra escala especial?</b> Ela pode continuar, se estiver prevista em acordo ou convenção coletiva e garantir, na média do mês, duas folgas por semana.</div></div>
   </div>
   <div class="foot"><span>Emenda Constitucional nº 141/2026</span><span class="pg">4/7</span></div>
 </section>
 
 <!-- 5. HORA EXTRA -->
 <section class="slide dark" id="s5">
+  <div class="bg" style="background-image:url('fotos/4483943.jpg');background-position:40% 50%"></div>
+  <div class="photo-dark"></div>
   <div class="pad">
     <p class="label">Pouca gente percebeu</p>
     <h2 style="font-size:78px;margin-top:22px">A sua hora ficou mais cara</h2>

@@ -1,12 +1,14 @@
-// Gera story-1.png a story-3.png (1080x1920) a partir de stories.html.
-// Uso, dentro desta pasta: node render-stories.cjs "$PWD/stories.html" "$PWD"
+// Gera as telas verticais (1080x1920) a partir de stories.html.
+// Uso, dentro desta pasta:
+//   node render-stories.cjs "$PWD/stories.html" "$PWD"              -> story-1..3.png (Instagram)
+//   node render-stories.cjs "$PWD/stories.html" "$PWD" wa status-whatsapp -> status-whatsapp-1..3.png
 const { chromium } = require('playwright');
 (async () => {
-  const [src, out] = process.argv.slice(2);
+  const [src, out, idp = 'st', name = 'story'] = process.argv.slice(2);
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 3600, height: 2100 }, deviceScaleFactor: 1 });
+  const p = await b.newPage({ viewport: { width: 1200, height: 2100 }, deviceScaleFactor: 1 });
   await p.goto('file://' + src, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
-  for (let i = 1; i <= 3; i++) await p.locator('#st' + i).screenshot({ path: `${out}/story-${i}.png` });
+  for (let i = 1; i <= 3; i++) await p.locator('#' + idp + i).screenshot({ path: `${out}/${name}-${i}.png` });
   await b.close();
 })();

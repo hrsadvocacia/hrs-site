@@ -1,6 +1,6 @@
 # Instagram — Fim da escala 6x1 (16/12/2026)
 
-Conteúdo: carrossel do feed (7 imagens) + 3 stories.
+Conteúdo: carrossel do feed (7 imagens) + 3 stories do Instagram + 3 status do WhatsApp.
 
 Carrossel de 7 imagens, 1080 × 1350 (formato 4:5 do feed), com fotos reais de trabalhadores (Pexels). Nenhuma peça usa foto, nome ou número de um advogado específico: servem para todos os sócios. Publicar na ordem: `slide-1.png` a `slide-7.png`.
 
@@ -57,6 +57,23 @@ Postar no mesmo dia do carrossel, de preferência logo depois dele. As figurinha
 Depois de postar, salvar os 3 stories num destaque chamado **"6x1"** ou **"Trabalhista"**.
 
 Para editar: alterar `stories.html` e gerar de novo com `node render-stories.cjs "$PWD/stories.html" "$PWD"` (dentro desta pasta).
+
+## Status do WhatsApp (3 telas, 1080 × 1920)
+
+Versão própria para o status, porque o WhatsApp não tem figurinha de enquete nem de link, e quem vê o status já está no WhatsApp (não precisa de QR code). Em vez disso, as telas pedem para a pessoa **responder o status**: a resposta chega direto na conversa de quem postou. Serve para qualquer sócio postar do próprio WhatsApp.
+
+Postar nesta ordem, cada imagem com o texto abaixo no campo de legenda (no status, o link da legenda fica clicável):
+
+**`status-whatsapp-1.png`**
+> Acabou a escala 6x1! A partir de hoje (16/12), duas folgas por semana e jornada de até 42 horas, com o mesmo salário. A sua escala já mudou? Responda aqui.
+
+**`status-whatsapp-2.png`**
+> O que muda, as próximas datas e a conta da hora extra: https://hrsadvocacia.adv.br/post-escala-6x1-comeca-hoje.html?utm_source=whatsapp&utm_medium=status&utm_campaign=fim-6x1-dez26
+
+**`status-whatsapp-3.png`**
+> A sua escala não mudou? Responda este status com a sua dúvida. Atendimento em todo o Brasil.
+
+Para editar: as telas ficam no fim de `stories.html` (ids `wa1` a `wa3`). Gerar de novo com `node render-stories.cjs "$PWD/stories.html" "$PWD" wa status-whatsapp` (dentro desta pasta).
 
 ## Texto alternativo (acessibilidade)
 

@@ -48,13 +48,11 @@ Postar no mesmo dia do carrossel, de preferência logo depois dele. As figurinha
 **Story 2 — `story-2.png`** (resumo)
 - Opcional: figurinha de **menção ao post** do carrossel (compartilhar o post no story) ou só deixar como está.
 
-**Story 3 — `story-3.png`** (chamada)
-- Figurinha de **link** no espaço vazio entre o texto e o nome do Dr. Paulo:
-  - Texto da figurinha: **FALAR NO WHATSAPP**
-  - Link (abre o WhatsApp com a mensagem pronta e a origem marcada):
-    `https://wa.me/5586988064858?text=Ol%C3%A1%21%20Vi%20o%20story%20de%20voc%C3%AAs%20sobre%20o%20fim%20da%20escala%206x1%20e%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20minha%20escala.%0A%5Borigem%3A%20instagram/story/fim-6x1-dez26%5D`
-  - Alternativa, se preferir levar para o site (o rastreamento de origem do site registra a visita):
-    `https://hrsadvocacia.adv.br/post-escala-6x1-comeca-hoje.html?utm_source=instagram&utm_medium=story&utm_campaign=fim-6x1-dez26`
+**Story 3 — `story-3.png`** (chamada, serve para todos os sócios)
+- Sem foto nem nome de um advogado específico: estátua da Justiça ao fundo e assinatura do escritório com as três OABs. Qualquer sócio pode postar no próprio perfil.
+- No lugar do número, um **QR code** que abre o WhatsApp oficial do escritório (o mesmo do site) com a mensagem pronta e a origem marcada `[origem: instagram/story-qr/fim-6x1-dez26]`. O QR também está separado em `qrcode-whatsapp.svg`.
+- Quem vê o story no próprio celular não consegue escanear a tela. Por isso, vale também pôr uma figurinha de **link** ("FALAR NO WHATSAPP") no espaço vazio entre o quadro do QR e o nome do escritório, com o mesmo link do QR:
+  `https://wa.me/5586988064858?text=Ol%C3%A1!%20Vi%20o%20story%20de%20voc%C3%AAs%20sobre%20o%20fim%20da%20escala%206x1%20e%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20minha%20escala.%0A%5Borigem%3A%20instagram%2Fstory-qr%2Ffim-6x1-dez26%5D`
 
 Depois de postar, salvar os 3 stories num destaque chamado **"6x1"** ou **"Trabalhista"**.
 
@@ -81,5 +79,6 @@ Fotos de banco de imagens do Pexels (licença do Pexels: uso comercial gratuito,
 | `40240972.jpg` | Slide 2 | https://www.pexels.com/photo/40240972/ (Khaya Motsa) |
 | `4270360.jpg` | Slide 4 | https://www.pexels.com/photo/4270360/ (Cedric Fauntleroy) |
 | `4483943.jpg` | Slide 5 (fundo) | https://www.pexels.com/photo/4483943/ |
+| `6077123.jpg` | Story 3 | https://www.pexels.com/photo/6077123/ |
 
 Os créditos vêm da busca na web, não das próprias páginas, que bloqueiam acesso automático. A licença do Pexels proíbe mostrar pessoas identificáveis de forma ofensiva ou em situação que as prejudique. Aqui o uso é ilustrativo (cansaço no trabalho), mas vale conferir as páginas antes de publicar. A foto do Dr. Paulo é do próprio escritório (`paulo.jpg`, na raiz do site).

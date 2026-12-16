@@ -2,7 +2,7 @@
 
 Conteúdo: carrossel do feed (7 imagens) + 3 stories.
 
-Carrossel de 7 imagens, 1080 × 1350 (formato 4:5 do feed), com fotos reais de trabalhadores (Pexels) e do Dr. Paulo. Publicar na ordem: `slide-1.png` a `slide-7.png`.
+Carrossel de 7 imagens, 1080 × 1350 (formato 4:5 do feed), com fotos reais de trabalhadores (Pexels). Nenhuma peça usa foto, nome ou número de um advogado específico: servem para todos os sócios. Publicar na ordem: `slide-1.png` a `slide-7.png`.
 
 Para editar o texto: abrir `carrossel.html`, alterar e gerar as imagens de novo com
 `node render.cjs "$PWD/carrossel.html" "$PWD"` (dentro desta pasta).
@@ -23,10 +23,10 @@ Arraste para ver o que muda na prática, as próximas datas e o que conferir já
 
 💾 Salve este post e envie para quem ainda trabalha na escala 6x1.
 
-A sua escala não mudou? Fale com a nossa equipe trabalhista pelo WhatsApp (86) 98806-4858 ou pelo link na bio.
+A sua escala não mudou? Fale com a nossa equipe trabalhista pelo link na bio ou pelo QR code do último slide.
 
-Dr. Paulo Renand da Silva Ramalho · OAB/PI 22.759
 HRS Advocacia & Consultoria Jurídica · Atendimento em todo o Brasil
+OAB/PI 8.815 · OAB/PI 22.759 · OAB/GO 76.478
 
 Conteúdo informativo. Cada caso deve ser analisado individualmente.
 
@@ -66,7 +66,7 @@ Para editar: alterar `stories.html` e gerar de novo com `node render-stories.cjs
 4. Próximas datas: 16/12/2026, 16/10/2027 (terceirizados do poder público) e 16/12/2027 (40 horas). Profissional de saúde cansada ao lado do aviso sobre a escala 12x36.
 5. Trabalhador de depósito ao fundo. Exemplo com salário de R$ 2.200: hora normal de R$ 10,00 para R$ 10,48; hora extra de R$ 15,00 para R$ 15,71.
 6. Checklist do que conferir nesta semana.
-7. Dr. Paulo Renand com o WhatsApp (86) 98806-4858.
+7. Estátua da Justiça diante de uma estante de livros, com o QR code do WhatsApp do escritório e as inscrições na OAB (PI 8.815, PI 22.759 e GO 76.478).
 
 ## Fotos
 
@@ -79,6 +79,6 @@ Fotos de banco de imagens do Pexels (licença do Pexels: uso comercial gratuito,
 | `40240972.jpg` | Slide 2 | https://www.pexels.com/photo/40240972/ (Khaya Motsa) |
 | `4270360.jpg` | Slide 4 | https://www.pexels.com/photo/4270360/ (Cedric Fauntleroy) |
 | `4483943.jpg` | Slide 5 (fundo) | https://www.pexels.com/photo/4483943/ |
-| `6077123.jpg` | Story 3 | https://www.pexels.com/photo/6077123/ |
+| `6077123.jpg` | Slide 7 e story 3 | https://www.pexels.com/photo/6077123/ |
 
-Os créditos vêm da busca na web, não das próprias páginas, que bloqueiam acesso automático. A licença do Pexels proíbe mostrar pessoas identificáveis de forma ofensiva ou em situação que as prejudique. Aqui o uso é ilustrativo (cansaço no trabalho), mas vale conferir as páginas antes de publicar. A foto do Dr. Paulo é do próprio escritório (`paulo.jpg`, na raiz do site).
+Os créditos vêm da busca na web, não das próprias páginas, que bloqueiam acesso automático. A licença do Pexels proíbe mostrar pessoas identificáveis de forma ofensiva ou em situação que as prejudique. Aqui o uso é ilustrativo (cansaço no trabalho), mas vale conferir as páginas antes de publicar. 

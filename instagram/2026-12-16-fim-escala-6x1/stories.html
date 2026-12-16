@@ -78,6 +78,19 @@
   .rbox h3 { font-family:'Cinzel',serif; font-weight:500; font-size:52px; line-height:1.12; margin-top:14px; }
   .rbox p.d { font-family:'Cormorant Garamond',serif; font-size:32px; line-height:1.3; color:#c9d6ea; margin-top:14px; }
   .down { position:absolute; left:0; right:0; top:1500px; text-align:center; font-size:26px; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:var(--gold-light); }
+
+  /* capa TikTok (1080x1920; texto dentro da área que aparece na grade do perfil, 3:4 central, e longe dos botões da direita) */
+  .tk-shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(15,30,56,.35) 0%, rgba(15,30,56,0) 18%, rgba(15,30,56,0) 36%, rgba(15,30,56,.75) 50%, rgba(15,30,56,.92) 64%, #0f1e38 82%); }
+  .tk-body { position:absolute; left:64px; width:840px; top:860px; }
+  .tk-body .stamp { font-size:30px; }
+  .tk-body h1 { font-family:'Cinzel',serif; font-weight:700; font-size:168px; line-height:.98; margin-top:30px; color:#fff; text-shadow:0 6px 40px rgba(0,0,0,.4); }
+  .tk-body h1 em { color:var(--gold); }
+  .tk-tags { display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
+  .tk-tags span { background:#fff; color:var(--navy-dark); font-weight:800; font-size:36px; padding:10px 20px; }
+  .tk-tags span.g { background:var(--gold); }
+  .tk-brand { position:absolute; left:64px; top:1500px; display:flex; align-items:center; gap:16px; }
+  .tk-brand .box { font-family:'Cinzel',serif; font-size:26px; letter-spacing:7px; color:var(--gold); border:1.5px solid var(--gold); padding:6px 6px 6px 14px; }
+  .tk-brand .txt { font-size:13px; letter-spacing:4px; text-transform:uppercase; line-height:1.5; color:#c9d6ea; font-weight:500; }
 </style>
 </head>
 <body>
@@ -179,6 +192,19 @@
   <p class="down">Toque em responder ↓</p>
   <p class="firm"><b>HRS Advocacia &amp; Consultoria Jurídica</b><br>OAB/PI 8.815 · OAB/PI 22.759 · OAB/GO 76.478</p>
   <p class="disc" style="top:1680px">Conteúdo informativo, conforme o Provimento nº 205/2021 da OAB.</p>
+</section>
+
+
+<!-- ===== CAPA TIKTOK ===== -->
+<section class="story" id="tk1">
+  <div class="bg" style="background-image:url('fotos/3801394.jpg');background-size:auto 1500px;background-position:47% 0;height:1500px;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)"></div>
+  <div class="tk-shade"></div>
+  <div class="tk-body">
+    <span class="stamp"><span class="dot"></span>É hoje · 16/12</span>
+    <h1>Acabou a <em>6x1</em></h1>
+    <div class="tk-tags"><span class="g">2 folgas</span><span>42 horas</span><span>mesmo salário</span></div>
+  </div>
+  <div class="tk-brand"><span class="box">HRS</span><span class="txt">Advocacia &amp;<br>Consultoria Jurídica</span></div>
 </section>
 
 </body>

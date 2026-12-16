@@ -1,6 +1,6 @@
 # Instagram — Fim da escala 6x1 (16/12/2026)
 
-Conteúdo: carrossel do feed (7 imagens) + 3 stories do Instagram + 3 status do WhatsApp.
+Conteúdo: carrossel do feed (7 imagens) + 3 stories do Instagram + 3 status do WhatsApp. TikTok (capa, título e legenda): ver `tiktok.md`.
 
 Carrossel de 7 imagens, 1080 × 1350 (formato 4:5 do feed), com fotos reais de trabalhadores (Pexels). Nenhuma peça usa foto, nome ou número de um advogado específico: servem para todos os sócios. Publicar na ordem: `slide-1.png` a `slide-7.png`.
 

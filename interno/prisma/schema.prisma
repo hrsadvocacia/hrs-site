@@ -105,6 +105,7 @@ model Usuario {
   mensagensEnviadas    EnvioMensagem[]
   acessosDadoSensivel  AcessoDadoSensivel[]
   leadsAtribuidos      Lead[]               @relation("LeadResponsavel")
+  clientesResponsavel  Cliente[]            @relation("ClienteAdvogadoResponsavel")
   acessosPortalCriados AcessoPortal[]       @relation("AcessoPortalCriadoPor")
 
   @@index([perfil, ativo])
@@ -239,6 +240,21 @@ enum OrigemCliente {
   REDES_SOCIAIS
   BALCAO
   OUTRO
+  /// Anuncio pago do Google. Separado de REDES_SOCIAIS porque alimenta as
+  /// metas do trafego pago.
+  GOOGLE_ADS
+  /// Site ou WhatsApp do site, sem passar pelo simulador.
+  SITE
+}
+
+/// As seis areas de atuacao publicadas no site do escritorio.
+enum AreaAtuacao {
+  TRABALHISTA
+  FAMILIA
+  PREVIDENCIARIO
+  IMOBILIARIO
+  CIVEL
+  EMPRESARIAL
 }
 
 model Cliente {
@@ -264,6 +280,13 @@ model Cliente {
   ativo              Boolean @default(true)
   observacoes        String?
 
+  /// Areas do atendimento. Um cliente pode ter mais de uma.
+  areas                 AreaAtuacao[] @default([])
+  /// Advogado que responde pelo cliente (diferente do responsavel de cada
+  /// processo, que fica no proprio processo).
+  advogadoResponsavelId String?       @db.Uuid
+  advogadoResponsavel   Usuario?      @relation("ClienteAdvogadoResponsavel", fields: [advogadoResponsavelId], references: [id])
+
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
@@ -281,6 +304,7 @@ model Cliente {
   @@index([nome])
   @@index([unidadeResponsavel, ativo])
   @@index([origem])
+  @@index([advogadoResponsavelId])
   @@map("cliente")
 }
 

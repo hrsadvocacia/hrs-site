@@ -29,9 +29,12 @@ const esquemaCliente = z.object({
     "REDES_SOCIAIS",
     "BALCAO",
     "OUTRO",
+    "GOOGLE_ADS",
+    "SITE",
   ]),
   origemDetalhe: z.string().trim().optional().or(z.literal("")),
   unidadeResponsavel: z.enum(["GOIANIA", "TERESINA", "TIMON"]),
+  advogadoResponsavelId: z.string().uuid("Advogado inválido.").optional().or(z.literal("")),
   observacoes: z.string().trim().optional().or(z.literal("")),
   // Endereço principal
   cep: z.string().trim().optional().or(z.literal("")),
@@ -59,12 +62,34 @@ export interface EstadoFormulario {
 const CAMPOS_CLIENTE = [
   "tipoPessoa", "nome", "nomeSocial", "nomeFantasia", "cpfCnpj",
   "dataNascimento", "estadoCivil", "profissao", "origem", "origemDetalhe",
-  "unidadeResponsavel", "observacoes", "cep", "logradouro", "numero",
+  "unidadeResponsavel", "advogadoResponsavelId", "observacoes", "cep", "logradouro", "numero",
   "bairro", "municipio", "uf", "telefone", "whatsapp", "email",
 ] as const;
 
 function opcional(valor: FormDataEntryValue | null): string {
   return String(valor ?? "").trim();
+}
+
+const AREAS = ["TRABALHISTA", "FAMILIA", "PREVIDENCIARIO", "IMOBILIARIO", "CIVEL", "EMPRESARIAL"] as const;
+type Area = (typeof AREAS)[number];
+
+/** Areas marcadas no formulario (checkboxes com o mesmo nome). */
+function areasMarcadas(dados: FormData): Area[] {
+  const marcadas = new Set(dados.getAll("areas").map(String));
+  return AREAS.filter((a) => marcadas.has(a));
+}
+
+/**
+ * So aceita como responsavel quem esta ativo e advoga (socio ou advogado).
+ * Devolve a mensagem de erro, ou null se estiver tudo certo.
+ */
+async function conferirResponsavel(id: string): Promise<string | null> {
+  if (!id) return null;
+  const u = await prisma.usuario.findUnique({ where: { id }, select: { ativo: true, perfil: true } });
+  if (!u || !u.ativo || (u.perfil !== "SOCIO" && u.perfil !== "ADVOGADO")) {
+    return "Escolha um advogado ativo.";
+  }
+  return null;
 }
 
 export async function criarCliente(
@@ -84,11 +109,16 @@ export async function criarCliente(
       const chave = String(problema.path[0] ?? "");
       if (chave && !campos[chave]) campos[chave] = problema.message;
     }
-    return { erro: "Confira os campos destacados.", campos, valores: bruto };
+    return { erro: "Confira os campos destacados.", campos, valores: { ...bruto, areas: areasMarcadas(dados).join(",") } };
   }
 
   const d = analise.data;
   const documento = somenteDigitos(d.cpfCnpj);
+  const areas = areasMarcadas(dados);
+  const erroResponsavel = await conferirResponsavel(d.advogadoResponsavelId ?? "");
+  if (erroResponsavel) {
+    return { erro: "Confira os campos destacados.", campos: { advogadoResponsavelId: erroResponsavel }, valores: { ...bruto, areas: areas.join(",") } };
+  }
 
   const jaExiste = await prisma.cliente.findUnique({
     where: { cpfCnpj: documento },
@@ -115,6 +145,8 @@ export async function criarCliente(
       origem: d.origem,
       origemDetalhe: d.origemDetalhe || null,
       unidadeResponsavel: d.unidadeResponsavel,
+      areas,
+      advogadoResponsavelId: d.advogadoResponsavelId || null,
       observacoes: d.observacoes || null,
       enderecos:
         d.logradouro && d.municipio && d.uf
@@ -184,10 +216,15 @@ export async function editarCliente(
       const chave = String(problema.path[0] ?? "");
       if (chave && !campos[chave]) campos[chave] = problema.message;
     }
-    return { erro: "Confira os campos destacados.", campos, valores: bruto };
+    return { erro: "Confira os campos destacados.", campos, valores: { ...bruto, areas: areasMarcadas(dados).join(",") } };
   }
 
   const d = analise.data;
+  const areas = areasMarcadas(dados);
+  const erroResponsavel = await conferirResponsavel(d.advogadoResponsavelId ?? "");
+  if (erroResponsavel) {
+    return { erro: "Confira os campos destacados.", campos: { advogadoResponsavelId: erroResponsavel }, valores: { ...bruto, areas: areas.join(",") } };
+  }
   const depois = {
     tipoPessoa: d.tipoPessoa,
     nome: d.nome,
@@ -200,6 +237,8 @@ export async function editarCliente(
     origem: d.origem,
     origemDetalhe: d.origemDetalhe || null,
     unidadeResponsavel: d.unidadeResponsavel,
+    areas,
+    advogadoResponsavelId: d.advogadoResponsavelId || null,
     observacoes: d.observacoes || null,
   };
 

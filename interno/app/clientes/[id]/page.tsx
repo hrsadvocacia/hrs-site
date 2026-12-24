@@ -5,10 +5,11 @@ import { exigirPermissao } from "@/lib/sessao";
 import { prisma } from "@/lib/prisma";
 import { pode } from "@/lib/rbac";
 import { formatarCpfCnpj } from "@/lib/documentos";
-import { ORIGEM_CLIENTE, SITUACAO_PROCESSO, TIPO_CONTATO, TIPO_PESSOA, UNIDADE, rotulo } from "@/lib/rotulos";
+import { AREA_ATUACAO, ORIGEM_CLIENTE, SITUACAO_PROCESSO, TIPO_CONTATO, TIPO_PESSOA, UNIDADE, rotulo } from "@/lib/rotulos";
 import { registrar } from "@/lib/auditoria";
 import { FormularioCliente } from "../formulario";
 import { editarCliente } from "../acoes";
+import { advogadosAtivos } from "../advogados";
 import { FormularioDocumento } from "@/app/documentos/formulario";
 import { ListaDocumentos } from "@/app/documentos/lista";
 import { filtroDocumentos } from "@/app/documentos/acesso";
@@ -42,6 +43,7 @@ export default async function DetalheCliente({
         include: { atendidoPor: { select: { nome: true } } },
       },
       acessosPortal: { orderBy: { criadoEm: "desc" }, take: 5 },
+      advogadoResponsavel: { select: { id: true, nome: true } },
     },
   });
   if (!cliente) notFound();
@@ -61,6 +63,13 @@ export default async function DetalheCliente({
     cliente.contatos.find((c) => c.tipo === tipo)?.valor ?? "";
 
   const modoEdicao = editar === "1" && pode(usuario.perfil, "cliente", "editar");
+  const advogados = modoEdicao ? await advogadosAtivos() : [];
+  // Responsavel que saiu do escritorio continua aparecendo na edicao.
+  if (modoEdicao && cliente.advogadoResponsavel && !advogados.some((a) => a.id === cliente.advogadoResponsavel!.id)) {
+    advogados.push(cliente.advogadoResponsavel);
+  }
+  const whatsapp = cliente.contatos.find((c) => c.tipo === "WHATSAPP")?.valor ?? "";
+  const linkWhatsapp = whatsapp ? `https://wa.me/55${whatsapp.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "")}` : "";
 
   const documentos = await prisma.documento.findMany({
     where: { clienteId: cliente.id, ...filtroDocumentos(usuario) },
@@ -85,7 +94,10 @@ export default async function DetalheCliente({
             acao={editarCliente}
             id={cliente.id}
             rotuloBotao="Salvar alterações"
+            advogados={advogados}
             inicial={{
+              areas: cliente.areas.join(","),
+              advogadoResponsavelId: cliente.advogadoResponsavelId ?? "",
               tipoPessoa: cliente.tipoPessoa,
               nome: cliente.nome,
               nomeSocial: cliente.nomeSocial ?? "",
@@ -116,6 +128,22 @@ export default async function DetalheCliente({
                 <div><strong>Tipo</strong><div>{rotulo(TIPO_PESSOA, cliente.tipoPessoa)}</div></div>
                 <div><strong>Origem</strong><div>{rotulo(ORIGEM_CLIENTE, cliente.origem)}</div></div>
                 <div><strong>Situação</strong><div>{cliente.ativo ? "Ativo" : "Inativo"}</div></div>
+              </div>
+              <div className="linha">
+                <div>
+                  <strong>Áreas</strong>
+                  <div>{cliente.areas.length ? cliente.areas.map((a) => rotulo(AREA_ATUACAO, a)).join(", ") : "Não informada"}</div>
+                </div>
+                <div>
+                  <strong>Advogado responsável</strong>
+                  <div>{cliente.advogadoResponsavel?.nome ?? "Não definido"}</div>
+                </div>
+                {linkWhatsapp && (
+                  <div>
+                    <strong>WhatsApp</strong>
+                    <div><a href={linkWhatsapp} target="_blank" rel="noopener noreferrer">Abrir conversa</a></div>
+                  </div>
+                )}
               </div>
               {endereco && (
                 <p style={{ marginBottom: 0 }}>

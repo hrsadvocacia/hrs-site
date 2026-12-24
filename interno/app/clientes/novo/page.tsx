@@ -2,11 +2,15 @@ import { Cabecalho } from "@/app/cabecalho";
 import { exigirPermissao } from "@/lib/sessao";
 import { FormularioCliente } from "../formulario";
 import { criarCliente } from "../acoes";
+import { advogadosAtivos } from "../advogados";
 
 export const metadata = { title: "Novo cliente — HRS Interno" };
 
 export default async function NovoCliente() {
   const usuario = await exigirPermissao("cliente", "criar");
+  const advogados = await advogadosAtivos();
+  // Quem cadastra e advogado fica como responsavel ate alguem mudar.
+  const euAdvogo = advogados.some((a) => a.id === usuario.id);
   return (
     <>
       <Cabecalho nome={usuario.nome} perfil={usuario.perfil} unidade={usuario.unidade} />
@@ -17,7 +21,8 @@ export default async function NovoCliente() {
         </p>
         <FormularioCliente
           acao={criarCliente}
-          inicial={{ unidadeResponsavel: usuario.unidade }}
+          inicial={{ unidadeResponsavel: usuario.unidade, advogadoResponsavelId: euAdvogo ? usuario.id : "" }}
+          advogados={advogados}
           rotuloBotao="Cadastrar cliente"
         />
       </main>

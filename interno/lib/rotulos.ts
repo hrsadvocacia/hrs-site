@@ -32,9 +32,20 @@ export const TIPO_PESSOA: Record<string, string> = {
 export const ORIGEM_CLIENTE: Record<string, string> = {
   INDICACAO: "Indicação",
   SIMULADOR_SITE: "Simulador do site",
-  REDES_SOCIAIS: "Redes sociais",
+  REDES_SOCIAIS: "Instagram / redes sociais",
   BALCAO: "Balcão",
   OUTRO: "Outro",
+  GOOGLE_ADS: "Google Ads",
+  SITE: "Site / WhatsApp do site",
+};
+
+export const AREA_ATUACAO: Record<string, string> = {
+  TRABALHISTA: "Trabalhista",
+  FAMILIA: "Família",
+  PREVIDENCIARIO: "Previdenciário",
+  IMOBILIARIO: "Imobiliário",
+  CIVEL: "Cível",
+  EMPRESARIAL: "Empresarial",
 };
 
 export const GRAU: Record<string, string> = {

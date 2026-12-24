@@ -13,9 +13,20 @@ interface Props {
   inicial?: Partial<Record<string, string>>;
   id?: string;
   rotuloBotao: string;
+  /** Socios e advogados ativos, para escolher o responsavel. */
+  advogados: { id: string; nome: string }[];
 }
 
-export function FormularioCliente({ acao, inicial = {}, id, rotuloBotao }: Props) {
+const AREAS: [string, string][] = [
+  ["TRABALHISTA", "Trabalhista"],
+  ["FAMILIA", "Família"],
+  ["PREVIDENCIARIO", "Previdenciário"],
+  ["IMOBILIARIO", "Imobiliário"],
+  ["CIVEL", "Cível"],
+  ["EMPRESARIAL", "Empresarial"],
+];
+
+export function FormularioCliente({ acao, inicial = {}, id, rotuloBotao, advogados }: Props) {
   const [estado, enviar, pendente] = useActionState<EstadoFormulario, FormData>(
     acao,
     {},
@@ -24,6 +35,7 @@ export function FormularioCliente({ acao, inicial = {}, id, rotuloBotao }: Props
   // Depois de um erro, o que o servidor devolveu vence o valor inicial: o
   // formulario preserva o que foi digitado em vez de zerar a ficha.
   const valorDe = (campo: string) => estado.valores?.[campo] ?? inicial[campo] ?? "";
+  const areasMarcadas = new Set(valorDe("areas").split(",").filter(Boolean));
 
   return (
     <form className="formulario" action={enviar}>
@@ -86,14 +98,40 @@ export function FormularioCliente({ acao, inicial = {}, id, rotuloBotao }: Props
       </fieldset>
 
       <fieldset>
+        <legend>Atendimento</legend>
+        <div className="linha" style={{ flexWrap: "wrap", gap: ".5rem 1.25rem" }}>
+          {AREAS.map(([valor, nome]) => (
+            <label key={`${valor}-${areasMarcadas.has(valor)}`} style={{ flexDirection: "row", alignItems: "center", gap: ".4rem", flex: "0 0 auto" }}>
+              <input type="checkbox" name="areas" value={valor} defaultChecked={areasMarcadas.has(valor)} style={{ width: "auto" }} />
+              <span>{nome}</span>
+            </label>
+          ))}
+        </div>
+        <label>
+          <span>Advogado responsável</span>
+          <select key={`advogadoResponsavelId-${valorDe("advogadoResponsavelId")}`} name="advogadoResponsavelId" defaultValue={valorDe("advogadoResponsavelId")}>
+            <option value="">Sem responsável definido</option>
+            {advogados.map((a) => (
+              <option key={a.id} value={a.id}>{a.nome}</option>
+            ))}
+          </select>
+          {erroDe("advogadoResponsavelId") && (
+            <small className="erro-campo">{erroDe("advogadoResponsavelId")}</small>
+          )}
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Origem</legend>
         <div className="linha">
           <label>
             <span>Como chegou ao escritório</span>
             <select key={`origem-${valorDe("origem")}`} name="origem" defaultValue={valorDe("origem") || "BALCAO"}>
+              <option value="GOOGLE_ADS">Google Ads</option>
+              <option value="REDES_SOCIAIS">Instagram / redes sociais</option>
+              <option value="SITE">Site / WhatsApp do site</option>
               <option value="INDICACAO">Indicação</option>
               <option value="SIMULADOR_SITE">Simulador do site</option>
-              <option value="REDES_SOCIAIS">Redes sociais</option>
               <option value="BALCAO">Balcão</option>
               <option value="OUTRO">Outro</option>
             </select>

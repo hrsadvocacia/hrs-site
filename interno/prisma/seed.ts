@@ -60,37 +60,73 @@ const ORGAOS: ReadonlyArray<{ tribunal: string; nome: string; municipio: string;
   { tribunal: "TRF1", nome: "Subseção Judiciária de Teresina", municipio: "Teresina", uf: "PI" },
 ];
 
-/** Equipe conforme publicado em equipe.html do site institucional. */
+/**
+ * Equipe conforme publicado em equipe.html do site institucional.
+ *
+ * O E-MAIL NAO FICA AQUI. Ele e a identidade de login, e varios integrantes
+ * usam caixa pessoal (Gmail) em vez de endereco do dominio do escritorio.
+ * Este repositorio e PUBLICO: gravar endereco pessoal no codigo o publicaria
+ * para sempre, inclusive no historico do git, de onde nao sai. Seria estranho
+ * num sistema construido inteiro em torno de sigilo e LGPD.
+ *
+ * Cada conta le o endereco de uma variavel de ambiente, definida no .env local
+ * de quem roda a carga inicial (o .env nao vai para o repositorio). Sem a
+ * variavel, a conta entra com um endereco provisorio do dominio e o seed avisa
+ * em letras garrafais ao final — porque login com endereco errado so aparece
+ * quando a pessoa tenta entrar.
+ */
 const EQUIPE = [
   {
     nome: "Aluísio Henrique de Holanda Filho",
-    email: "aluisio@hrsadvocacia.adv.br",
+    chaveEmail: "SEED_EMAIL_ALUISIO",
+    emailProvisorio: "aluisio@hrsadvocacia.adv.br",
     perfil: "SOCIO",
     unidade: "TERESINA",
     oab: [{ numero: "8815", uf: "PI", principal: true }],
   },
   {
     nome: "Paulo Renand da Silva Ramalho",
-    email: "paulo@hrsadvocacia.adv.br",
+    chaveEmail: "SEED_EMAIL_PAULO",
+    emailProvisorio: "paulo@hrsadvocacia.adv.br",
     perfil: "SOCIO",
     unidade: "TERESINA",
     oab: [{ numero: "22759", uf: "PI", principal: true }],
   },
   {
     nome: "Adrielly Sousa Oliveira",
-    email: "adrielly@hrsadvocacia.adv.br",
+    chaveEmail: "SEED_EMAIL_ADRIELLY",
+    emailProvisorio: "adrielly@hrsadvocacia.adv.br",
     perfil: "SOCIO",
     unidade: "GOIANIA",
     oab: [{ numero: "76478", uf: "GO", principal: true }],
   },
   {
     nome: "Administração do sistema",
-    email: "admin@hrsadvocacia.adv.br",
+    chaveEmail: "SEED_EMAIL_ADMIN",
+    emailProvisorio: "admin@hrsadvocacia.adv.br",
     perfil: "ADMIN",
     unidade: "GOIANIA",
     oab: [],
   },
 ] as const;
+
+/** Enderecos que entraram provisorios, para o aviso do fim da carga. */
+const provisorios: string[] = [];
+
+function emailDaConta(membro: (typeof EQUIPE)[number]): string {
+  const doAmbiente = (process.env[membro.chaveEmail] ?? "").trim().toLowerCase();
+  if (doAmbiente) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(doAmbiente)) {
+      throw new Error(
+        `${membro.chaveEmail} nao parece um e-mail valido: "${doAmbiente}". ` +
+          "Corrija no .env antes de rodar a carga inicial.",
+      );
+    }
+    return doAmbiente;
+  }
+  provisorios.push(`${membro.nome} -> ${membro.emailProvisorio} (defina ${membro.chaveEmail})`);
+  return membro.emailProvisorio;
+}
 
 const TEMPLATES: ReadonlyArray<{
   codigo: string;
@@ -220,8 +256,9 @@ async function main() {
   // ------------------------------------------------------------------ usuarios
   const credenciais: string[] = [];
   for (const membro of EQUIPE) {
+    const email = emailDaConta(membro);
     const jaExiste = await prisma.usuario.findUnique({
-      where: { email: membro.email },
+      where: { email },
       select: { id: true },
     });
     if (jaExiste) continue;
@@ -235,7 +272,7 @@ async function main() {
     const usuario = await prisma.usuario.create({
       data: {
         nome: membro.nome,
-        email: membro.email,
+        email,
         perfil: membro.perfil,
         unidade: membro.unidade,
         senhaHash: gerarHashSenha(senhaTemporaria),
@@ -267,9 +304,9 @@ async function main() {
 
     credenciais.push(
       [
-        `  ${membro.nome} <${membro.email}>`,
+        `  ${membro.nome} <${email}>`,
         `    senha temporaria: ${senhaTemporaria}`,
-        `    2FA (cadastre no app autenticador): ${uriTotp(segredoTotp, membro.email)}`,
+        `    2FA (cadastre no app autenticador): ${uriTotp(segredoTotp, email)}`,
       ].join("\n"),
     );
   }
@@ -358,6 +395,22 @@ async function main() {
         credenciais.join("\n\n") +
         "\n" +
         "=".repeat(72),
+    );
+  }
+
+  if (provisorios.length > 0) {
+    console.log(
+      "\n" + "!".repeat(72) +
+        "\nATENCAO — CONTA(S) COM E-MAIL PROVISORIO\n" +
+        "!".repeat(72) + "\n" +
+        "O e-mail e a IDENTIDADE DE LOGIN. As contas abaixo ficaram com um\n" +
+        "endereco do dominio porque a variavel correspondente nao estava\n" +
+        "definida no .env:\n\n" +
+        provisorios.map((p) => `  - ${p}`).join("\n") +
+        "\n\nSe a caixa real for outra, corrija AGORA: defina a variavel, apague a\n" +
+        "conta criada e rode a carga de novo; ou, se o sistema ja estiver em uso,\n" +
+        "altere o cadastro pela tela de Contas.\n" +
+        "!".repeat(72),
     );
   }
 

@@ -93,6 +93,25 @@ No projeto da Vercel, em *Settings → Environment Variables* (Production):
 | `NEXT_PUBLIC_URL_BASE` | `https://interno.hrsadvocacia.adv.br` |
 | `NEXT_TELEMETRY_DISABLED` | `1` |
 
+#### E-mails de login (só no `.env` local, nunca na Vercel nem no repositório)
+
+O e-mail de cada conta **não está no código**: parte da equipe usa caixa
+pessoal, e este repositório é público — endereço gravado ali ficaria publicado
+para sempre, inclusive no histórico do git, de onde não sai.
+
+Quem for rodar a carga inicial define, no `.env` da própria máquina:
+
+| Variável | Conta |
+|---|---|
+| `SEED_EMAIL_ALUISIO` | Aluísio Henrique de Holanda Filho |
+| `SEED_EMAIL_PAULO` | Paulo Renand da Silva Ramalho |
+| `SEED_EMAIL_ADRIELLY` | Adrielly Sousa Oliveira |
+| `SEED_EMAIL_ADMIN` | Administração do sistema |
+
+Variável em branco: a conta entra com um endereço provisório do domínio e o
+seed avisa em letras garrafais ao final. **Confira esse aviso** — endereço de
+login errado só aparece quando a pessoa tenta entrar e não consegue.
+
 > **Guarde `CHAVE_CRIPTOGRAFIA_V1` no cofre do escritório, separada do backup do
 > banco.** Sem ela, segredo TOTP e dado de saúde ficam ilegíveis para sempre.
 > Junto do backup, ela anula a criptografia. Nunca no repositório.
@@ -101,9 +120,10 @@ No projeto da Vercel, em *Settings → Environment Variables* (Production):
 
 ```bash
 # Localmente, apontando para o banco de produção:
-export DATABASE_URL="postgresql://...neon.tech/...?sslmode=require"
 cd interno
+cp .env.example .env        # preencha DATABASE_URL, as chaves e os SEED_EMAIL_*
 npm ci
+set -a; . ./.env; set +a
 npm run migrate:deploy      # cria tabelas, CHECKs e triggers
 npm run seed                # tribunais, feriados nacionais, contas e templates
 ```

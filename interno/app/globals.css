@@ -600,3 +600,41 @@ button:disabled {
     padding: 0 1.5cm;
   }
 }
+
+/* ------------------------------------------------------------ quadro de casos */
+.quadro {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 1fr);
+  gap: .75rem;
+  overflow-x: auto;
+  padding-bottom: .5rem;
+}
+.quadro-coluna {
+  background: var(--azul-vestigio);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: .6rem;
+  min-height: 12rem;
+}
+.quadro-coluna.alvo { outline: 2px dashed var(--ouro); }
+.quadro-coluna h2 {
+  font-size: .95rem;
+  margin: 0 0 .5rem;
+  display: flex;
+  justify-content: space-between;
+}
+.quadro-cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--azul);
+  border-radius: var(--raio);
+  padding: .5rem .6rem;
+  margin-bottom: .5rem;
+  font-size: .9rem;
+  cursor: grab;
+}
+.quadro-cartao.parado { border-left-color: var(--atencao); }
+.quadro-cartao a { font-weight: 600; }
+.quadro-cartao small { display: block; color: var(--tinta-suave); }
+.quadro-cartao select { margin-top: .35rem; font-size: .8rem; width: 100%; }

@@ -40,6 +40,7 @@ export function Cabecalho({
           {pode(perfil, "publicacao", "ler") && (
             <Link href="/publicacoes">Publicações</Link>
           )}
+          {pode(perfil, "processo", "ler") && <Link href="/casos">Quadro de casos</Link>}
           {pode(perfil, "processo", "ler") && <Link href="/processos">Processos</Link>}
           {pode(perfil, "publicacao", "ler") && (
             <Link href="/domicilio">Domicílio</Link>

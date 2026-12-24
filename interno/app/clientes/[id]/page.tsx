@@ -5,7 +5,7 @@ import { exigirPermissao } from "@/lib/sessao";
 import { prisma } from "@/lib/prisma";
 import { pode } from "@/lib/rbac";
 import { formatarCpfCnpj } from "@/lib/documentos";
-import { AREA_ATUACAO, ORIGEM_CLIENTE, SITUACAO_PROCESSO, TIPO_CONTATO, TIPO_PESSOA, UNIDADE, rotulo } from "@/lib/rotulos";
+import { AREA_ATUACAO, ETAPA_CASO, ORIGEM_CLIENTE, SITUACAO_PROCESSO, TIPO_CONTATO, TIPO_PESSOA, UNIDADE, rotulo } from "@/lib/rotulos";
 import { registrar } from "@/lib/auditoria";
 import { FormularioCliente } from "../formulario";
 import { editarCliente } from "../acoes";
@@ -44,6 +44,7 @@ export default async function DetalheCliente({
       },
       acessosPortal: { orderBy: { criadoEm: "desc" }, take: 5 },
       advogadoResponsavel: { select: { id: true, nome: true } },
+      casos: { orderBy: { criadoEm: "desc" }, select: { id: true, titulo: true, etapa: true } },
     },
   });
   if (!cliente) notFound();
@@ -154,6 +155,26 @@ export default async function DetalheCliente({
                 </p>
               )}
             </div>
+
+            {pode(usuario.perfil, "processo", "ler") && (
+              <>
+                <h2>Casos</h2>
+                {cliente.casos.length === 0 ? (
+                  <p className="vazio">Nenhum caso no quadro.</p>
+                ) : (
+                  <div className="cartao">
+                    {cliente.casos.map((c) => (
+                      <div key={c.id}>
+                        <Link href={`/casos/${c.id}`}>{c.titulo}</Link> <span className="etiqueta">{rotulo(ETAPA_CASO, c.etapa)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {pode(usuario.perfil, "processo", "criar") && (
+                  <p><Link className="botao-secundario" href={`/casos/novo?cliente=${cliente.id}`}>Novo caso</Link></p>
+                )}
+              </>
+            )}
 
             <h2>Contatos</h2>
             {cliente.contatos.length === 0 ? (

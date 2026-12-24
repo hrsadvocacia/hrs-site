@@ -118,6 +118,23 @@ login errado só aparece quando a pessoa tenta entrar e não consegue.
 
 ## 4. Primeiro deploy e carga inicial
 
+### 4.0 Pelo navegador (sem terminal)
+
+O build da Vercel já roda `prisma migrate deploy` (as tabelas são criadas a cada
+publicação, pela conexão direta `DATABASE_URL_UNPOOLED`). Para a carga inicial:
+
+1. Gerar um código longo (PowerShell:
+   `$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)`)
+   e salvá-lo na Vercel como `INSTALACAO_CODIGO` (Secret, Production).
+2. Publicar de novo e abrir `/instalacao`.
+3. Informar o código e os e-mails de login. Dr. Aluísio em branco = sem conta.
+4. As senhas temporárias e os QR do 2FA aparecem **uma única vez** na tela.
+
+A tela só age com o código certo e com o banco **sem nenhuma conta**: depois
+da primeira carga ela se desliga sozinha. Apague `INSTALACAO_CODIGO` depois.
+
+### 4.1 Pelo terminal
+
 ```bash
 # Localmente, apontando para o banco de produção:
 cd interno

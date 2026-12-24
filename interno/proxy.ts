@@ -26,6 +26,8 @@ export const config = {
      *               revogacao. Exigir sessao aqui tornaria o portal inacessivel
      *               a quem ele existe para atender;
      *   entrar    — a tela de login;
+     *   instalacao — carga inicial pelo navegador; so age com o codigo da
+     *               Vercel e com o banco sem contas (app/instalacao/acoes.ts);
      *   _next     — artefatos de build;
      *   qualquer caminho com ponto — arquivo estatico servido de public/.
      *
@@ -34,6 +36,6 @@ export const config = {
      * aparecer. Nenhum arquivo de public/ contem dado de cliente — documento de
      * processo nao mora ali, e servido por URL assinada de curta duracao.
      */
-    "/((?!api/auth|api/cron|portal|entrar|_next|.*\\.).*)",
+    "/((?!api/auth|api/cron|portal|entrar|instalacao|_next|.*\\.).*)",
   ],
 };

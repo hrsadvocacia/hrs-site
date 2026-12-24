@@ -223,3 +223,14 @@ export const ACAO_AUDITORIA: Record<string, string> = {
   ANONIMIZACAO: "Anonimização",
   ACESSO_PORTAL: "Acesso ao portal do cliente",
 };
+
+/** Etapas do quadro de casos, na ordem das colunas. */
+export const ETAPA_CASO: Record<string, string> = {
+  AGUARDANDO_DOCUMENTOS: "Aguardando documentos",
+  EM_ABERTO: "Em elaboração",
+  PROTOCOLAR: "Protocolar",
+  PROTOCOLADO: "Protocolado",
+  TRANSITO_JULGADO: "Trânsito em julgado",
+  CUMPRIMENTO: "Cumprimento",
+  FINALIZADO: "Finalizado",
+};

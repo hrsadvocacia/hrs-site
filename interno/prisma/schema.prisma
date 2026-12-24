@@ -106,6 +106,7 @@ model Usuario {
   acessosDadoSensivel  AcessoDadoSensivel[]
   leadsAtribuidos      Lead[]               @relation("LeadResponsavel")
   clientesResponsavel  Cliente[]            @relation("ClienteAdvogadoResponsavel")
+  casosResponsavel     Caso[]               @relation("CasoResponsavel")
   acessosPortalCriados AcessoPortal[]       @relation("AcessoPortalCriadoPor")
 
   @@index([perfil, ativo])
@@ -300,6 +301,7 @@ model Cliente {
   mensagens      EnvioMensagem[]
   lead           Lead?
   acessosPortal  AcessoPortal[]
+  casos          Caso[]
 
   @@index([nome])
   @@index([unidadeResponsavel, ativo])
@@ -688,6 +690,7 @@ model Processo {
   atendimentos  Atendimento[]
   contratos     ContratoProcesso[]
   lancamentos   LancamentoHonorarios[]
+  caso          Caso?
 
   @@index([advogadoResponsavelId, situacao])
   @@index([unidade, situacao])
@@ -1501,4 +1504,69 @@ model AcessoPortal {
 
   @@index([clienteId, revogadoEm])
   @@map("acesso_portal")
+}
+
+// =============================================================================
+// QUADRO DE CASOS
+// -----------------------------------------------------------------------------
+// Caso e o trabalho de um cliente desde antes de existir processo (juntar
+// documentos, montar a peca, protocolar) ate o fim. Enquanto nao ha numero CNJ
+// o caso vive sozinho; depois de protocolado, aponta para o Processo.
+// =============================================================================
+
+enum EtapaCaso {
+  AGUARDANDO_DOCUMENTOS
+  EM_ABERTO
+  PROTOCOLAR
+  PROTOCOLADO
+  TRANSITO_JULGADO
+  CUMPRIMENTO
+  FINALIZADO
+}
+
+model Caso {
+  id        String      @id @default(uuid()) @db.Uuid
+  clienteId String      @db.Uuid
+  cliente   Cliente     @relation(fields: [clienteId], references: [id])
+  /// Ex.: "Reclamação trabalhista contra a Engemax".
+  titulo    String
+  area      AreaAtuacao?
+  etapa     EtapaCaso   @default(AGUARDANDO_DOCUMENTOS)
+  /// Desde quando o caso esta na etapa atual: mostra o que esta parado.
+  etapaDesde DateTime   @default(now())
+
+  responsavelId String  @db.Uuid
+  responsavel   Usuario @relation("CasoResponsavel", fields: [responsavelId], references: [id])
+
+  /// Preenchido quando o caso vira processo (numero CNJ).
+  processoId String?   @unique @db.Uuid
+  processo   Processo? @relation(fields: [processoId], references: [id])
+
+  /// Data interna combinada no escritorio. NAO e prazo processual: prazo
+  /// processual fica no modulo de prazos, com calendario e confirmacao.
+  previsao    DateTime? @db.Date
+  observacoes String?
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  documentos CasoDocumento[]
+
+  @@index([etapa])
+  @@index([responsavelId, etapa])
+  @@index([clienteId])
+  @@map("caso")
+}
+
+/// Lista do que falta (ou ja chegou) para o caso andar.
+model CasoDocumento {
+  id       String   @id @default(uuid()) @db.Uuid
+  casoId   String   @db.Uuid
+  caso     Caso     @relation(fields: [casoId], references: [id], onDelete: Cascade)
+  nome     String
+  recebido Boolean  @default(false)
+  criadoEm DateTime @default(now())
+
+  @@index([casoId])
+  @@map("caso_documento")
 }

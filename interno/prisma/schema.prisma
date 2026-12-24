@@ -107,6 +107,8 @@ model Usuario {
   leadsAtribuidos      Lead[]               @relation("LeadResponsavel")
   clientesResponsavel  Cliente[]            @relation("ClienteAdvogadoResponsavel")
   casosResponsavel     Caso[]               @relation("CasoResponsavel")
+  semanasTrafego       SemanaTrafego[]      @relation("SemanaTrafegoRegistro")
+  metasTrafego         MetasTrafego[]       @relation("MetasTrafegoAlteracao")
   acessosPortalCriados AcessoPortal[]       @relation("AcessoPortalCriadoPor")
 
   @@index([perfil, ativo])
@@ -1525,15 +1527,15 @@ enum EtapaCaso {
 }
 
 model Caso {
-  id        String      @id @default(uuid()) @db.Uuid
-  clienteId String      @db.Uuid
-  cliente   Cliente     @relation(fields: [clienteId], references: [id])
+  id         String       @id @default(uuid()) @db.Uuid
+  clienteId  String       @db.Uuid
+  cliente    Cliente      @relation(fields: [clienteId], references: [id])
   /// Ex.: "Reclamação trabalhista contra a Engemax".
-  titulo    String
-  area      AreaAtuacao?
-  etapa     EtapaCaso   @default(AGUARDANDO_DOCUMENTOS)
+  titulo     String
+  area       AreaAtuacao?
+  etapa      EtapaCaso    @default(AGUARDANDO_DOCUMENTOS)
   /// Desde quando o caso esta na etapa atual: mostra o que esta parado.
-  etapaDesde DateTime   @default(now())
+  etapaDesde DateTime     @default(now())
 
   responsavelId String  @db.Uuid
   responsavel   Usuario @relation("CasoResponsavel", fields: [responsavelId], references: [id])
@@ -1569,4 +1571,44 @@ model CasoDocumento {
 
   @@index([casoId])
   @@map("caso_documento")
+}
+
+/// Metas do trafego pago. Uma linha so (id = 1): sao os numeros que o
+/// escritorio persegue toda semana. O honorario medio e ESTIMATIVA, e
+/// `baseHonorarioMedio` diz de onde ela veio, para ninguem le-la como receita.
+model MetasTrafego {
+  id                  Int     @id @default(1)
+  investimentoSemanal Decimal @db.Decimal(14, 2)
+  contatosSemana      Int
+  contratosMinimo     Int
+  contratosMaximo     Int
+  honorarioMedio      Decimal @db.Decimal(14, 2)
+  baseHonorarioMedio  String?
+
+  alteradoPorId String?  @db.Uuid
+  alteradoPor   Usuario? @relation("MetasTrafegoAlteracao", fields: [alteradoPorId], references: [id])
+  atualizadoEm  DateTime @updatedAt
+
+  @@map("metas_trafego")
+}
+
+/// O que aconteceu numa semana de anuncio (segunda a domingo). `inicio` e
+/// sempre a segunda-feira. Contatos e contratos sao lancados a mao: o
+/// cadastro de clientes so sugere o numero, porque nem todo contato vira
+/// cadastro.
+model SemanaTrafego {
+  id           String   @id @default(uuid()) @db.Uuid
+  inicio       DateTime @unique @db.Date
+  investimento Decimal  @db.Decimal(14, 2)
+  contatos     Int
+  contratos    Int
+  observacoes  String?
+
+  registradoPorId String  @db.Uuid
+  registradoPor   Usuario @relation("SemanaTrafegoRegistro", fields: [registradoPorId], references: [id])
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("semana_trafego")
 }

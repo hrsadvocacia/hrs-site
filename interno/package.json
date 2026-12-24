@@ -13,7 +13,7 @@
     "test": "node --test --experimental-strip-types \"lib/*.test.ts\" \"lib/**/*.test.ts\"",
     "seed": "tsx prisma/seed.ts",
     "typecheck": "tsc --noEmit",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && prisma migrate deploy && next build",
     "dev": "next dev",
     "test:diferencial": "python3 lib/prazos/verificacao/referencia.py > /tmp/casos.json && node --experimental-strip-types lib/prazos/verificacao/diferencial.ts /tmp/casos.json"
   },

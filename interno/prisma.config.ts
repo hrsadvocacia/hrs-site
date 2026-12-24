@@ -6,5 +6,7 @@ import { defineConfig } from "prisma/config";
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: { path: "prisma/migrations" },
-  datasource: { url: process.env["DATABASE_URL"] },
+  // Migracao vai pela conexao direta quando existe (Neon: DATABASE_URL_UNPOOLED);
+  // o pooler em modo transacao nao segura o lock de migracao.
+  datasource: { url: process.env["DATABASE_URL_UNPOOLED"] ?? process.env["DATABASE_URL"] },
 });

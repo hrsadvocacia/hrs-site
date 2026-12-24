@@ -19,6 +19,7 @@
  *
  * Execucao:  npm run seed
  */
+import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client.ts";
 import { cifrar, gerarHashSenha, gerarTokenAleatorio, versaoChaveAtual } from "../lib/cripto.ts";
@@ -113,8 +114,31 @@ const EQUIPE = [
 /** Enderecos que entraram provisorios, para o aviso do fim da carga. */
 const provisorios: string[] = [];
 
-function emailDaConta(membro: (typeof EQUIPE)[number]): string {
+/**
+ * Valor que, na variavel SEED_EMAIL_* de um socio, diz "nao criar esta conta"
+ * (socio que nao vai usar o sistema). A conta de Administracao nao pode ser
+ * pulada: o seed a usa como autora dos calendarios.
+ */
+const SEM_CONTA = "-";
+
+/** E-mail de cada conta, resolvido uma vez (null = conta nao criada). */
+const emailPorChave = new Map<string, string | null>();
+
+function emailDaConta(membro: (typeof EQUIPE)[number]): string | null {
+  if (emailPorChave.has(membro.chaveEmail)) return emailPorChave.get(membro.chaveEmail)!;
+  const email = resolverEmail(membro);
+  emailPorChave.set(membro.chaveEmail, email);
+  return email;
+}
+
+function resolverEmail(membro: (typeof EQUIPE)[number]): string | null {
   const doAmbiente = (process.env[membro.chaveEmail] ?? "").trim().toLowerCase();
+  if (doAmbiente === SEM_CONTA) {
+    if (membro.perfil === "ADMIN") {
+      throw new Error(`${membro.chaveEmail} nao pode ser "${SEM_CONTA}": a conta de Administracao e obrigatoria.`);
+    }
+    return null;
+  }
   if (doAmbiente) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(doAmbiente)) {
       throw new Error(
@@ -257,6 +281,7 @@ async function main() {
   const credenciais: string[] = [];
   for (const membro of EQUIPE) {
     const email = emailDaConta(membro);
+    if (email === null) continue;
     const jaExiste = await prisma.usuario.findUnique({
       where: { email },
       select: { id: true },
@@ -310,7 +335,7 @@ async function main() {
       ].join("\n"),
     );
   }
-  console.log(`  ${EQUIPE.length} contas`);
+  console.log(`  ${EQUIPE.filter((m) => emailDaConta(m) !== null).length} contas`);
 
   // ------------------------------------------------------------- templates
   // Um template por categoria do catalogo fechado. Cada um passa pela mesma
@@ -318,7 +343,7 @@ async function main() {
   // o seed nao tem passe livre: se a validacao recusar, o template entra sem
   // carimbo e o banco recusa usa-lo em envio.
   const socia = await prisma.usuario.findUniqueOrThrow({
-    where: { email: "adrielly@hrsadvocacia.adv.br" },
+    where: { email: emailDaConta(EQUIPE[2])! },
     select: { id: true },
   });
   let templatesValidados = 0;
@@ -347,7 +372,7 @@ async function main() {
 
   // ---------------------------------------------- calendarios e revisao anual
   const admin = await prisma.usuario.findUniqueOrThrow({
-    where: { email: "admin@hrsadvocacia.adv.br" },
+    where: { email: emailDaConta(EQUIPE[3])! },
     select: { id: true },
   });
 

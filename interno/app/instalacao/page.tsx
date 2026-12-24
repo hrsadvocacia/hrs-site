@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import { FormularioInstalacao } from "./formulario";
+import { FormularioInstalacao, FormularioRefazerSenhas } from "./formulario";
+import { aindaSemUso } from "@/lib/instalacao";
 
 export const metadata = { title: "Instalação — HRS Interno" };
 export const dynamic = "force-dynamic";
@@ -12,6 +13,7 @@ export const dynamic = "force-dynamic";
 export default async function Instalacao() {
   const ligada = (process.env["INSTALACAO_CODIGO"] ?? "").trim().length >= 32;
   const instalado = ligada ? (await prisma.usuario.count()) > 0 : false;
+  const semUso = instalado ? await aindaSemUso() : false;
 
   return (
     <div className="entrada">
@@ -20,7 +22,9 @@ export default async function Instalacao() {
           <img src="/marca/hrs-logo.png" alt="HRS Advocacia &amp; Consultoria Jurídica" width={190} height={97} />
         </div>
         <hr className="regra-ouro" />
-        {!ligada || instalado ? (
+        {instalado && semUso ? (
+          <FormularioRefazerSenhas />
+        ) : !ligada || instalado ? (
           <div>
             <h1>Instalação</h1>
             <p>{instalado ? "O sistema já foi instalado." : "A instalação pelo navegador está desligada."}</p>

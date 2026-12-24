@@ -1,7 +1,8 @@
 settings.local.json
 launch.json
-package.json
+/package.json
 scripts/
 data/*.md
 simulador/*.test.js
 lp/LEIA-ME.md
+/docs/

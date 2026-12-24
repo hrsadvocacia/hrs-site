@@ -52,6 +52,7 @@ export function Cabecalho({
           {pode(perfil, "financeiro", "ler") && (
             <Link href="/honorarios">Honorários</Link>
           )}
+          {pode(perfil, "financeiro", "ler") && <Link href="/metas">Metas do tráfego</Link>}
           {pode(perfil, "documento", "ler") && (
             <Link href="/documentos">Documentos</Link>
           )}

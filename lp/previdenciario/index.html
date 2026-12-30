@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Benefícios do INSS: BPC, auxílios e aposentadoria | HRS Advocacia</title>
+  <meta name="description" content="Pedido negado, benefício cortado, BPC/LOAS, auxílio-acidente, incapacidade, salário-maternidade ou aposentadoria: veja o que o INSS confere e fale com um advogado pelo WhatsApp." />
+  <!-- Página de campanha: fora do Google orgânico, como a /lp/trabalhista/ -->
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://hrsadvocacia.adv.br/lp/previdenciario/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Problema com o INSS? Conte o que aconteceu." />
+  <meta property="og:description" content="Veja o que o INSS confere em cada benefício e fale com um advogado pelo WhatsApp. Piauí, Maranhão, Goiás e Distrito Federal." />
+  <meta property="og:url" content="https://hrsadvocacia.adv.br/lp/previdenciario/" />
+  <meta property="og:image" content="https://hrsadvocacia.adv.br/lp/previdenciario/adrielly-retrato.jpg" />
+  <meta name="theme-color" content="#132039" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --azul: #1b2b4b; --azul-fundo: #132039; --ouro: #c9a84c; --papel: #fff; --fundo: #e9edf3;
+      --tinta: #1c2233; --texto: #3b4557; --apagado: #5b667a; --linha: #d5dbe5; --alerta: #a3231b;
+      --wa: #1a7f45; --wa-escuro: #146838;
+      --serifa: 'Bitter', Georgia, serif; --sans: 'Public Sans', system-ui, sans-serif;
+    }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-size: 18px; line-height: 1.6; color: var(--texto); background: var(--fundo); padding-bottom: 88px; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+    .col { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+    h2 { font-family: var(--serifa); font-size: 1.55rem; line-height: 1.2; color: var(--tinta); text-wrap: balance; }
+
+    .topo { background: var(--azul-fundo); }
+    .topo .col { display: flex; align-items: center; min-height: 56px; }
+    .marca { text-decoration: none; display: flex; align-items: center; gap: 10px; color: #fff; }
+    .marca b { font-family: var(--serifa); font-size: 1.4rem; color: var(--ouro); letter-spacing: .04em; }
+    .marca span { font-size: .75rem; color: #b8c2d6; line-height: 1.25; }
+
+    .abertura { background: var(--azul); color: #fff; padding: 32px 0 92px; }
+    .abertura h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(2rem, 8.4vw, 3rem); line-height: 1.08; letter-spacing: -.012em; max-width: 14ch; }
+    .abertura .lead { margin-top: 16px; color: #dfe5f0; font-size: 1.02rem; max-width: 52ch; }
+    .advogados { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 24px; }
+    .advogados li { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: center; }
+    .advogados img { width: 62px; height: 78px; object-fit: cover; object-position: center 10%; border-radius: 4px; }
+    .advogados strong { display: block; font-family: var(--serifa); font-weight: 600; font-size: .98rem; line-height: 1.2; color: #fff; }
+    .advogados small { display: block; margin-top: 4px; font-size: .78rem; color: #b8c2d6; }
+    .regiao { margin-top: 14px; font-size: .92rem; color: #c3ccdd; max-width: 52ch; }
+
+    .btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 14px 22px; border-radius: 10px; background: var(--wa); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; line-height: 1.25; text-align: center; }
+    .btn-wa:hover { background: var(--wa-escuro); }
+    .btn-wa svg { width: 24px; height: 24px; flex: none; fill: currentColor; }
+
+    .btn-adv { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin-top: 10px; padding: 10px 14px; border: 1.5px solid currentColor; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 600; font-size: .98rem; line-height: 1.3; text-align: center; }
+    .btn-adv:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .btn-adv svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+    .btn-adv b { font-weight: 700; white-space: nowrap; }
+    .assunto .btn-adv { color: var(--wa-escuro); }
+
+    /* ---------- Assuntos ---------- */
+    .escolha { margin-top: -60px; position: relative; }
+    .ficha { background: var(--papel); color: var(--tinta); padding: 26px 20px 10px; border-radius: 6px; box-shadow: 0 14px 26px rgba(19,32,57,.2); }
+    .ficha .instrucao { margin: 6px 0 18px; font-size: .97rem; color: var(--texto); }
+    .assunto { border-top: 1px solid var(--linha); scroll-margin-top: 12px; }
+    .assunto:first-of-type { border-top: 2px solid var(--tinta); }
+    .assunto > summary, .outro { list-style: none; display: grid; grid-template-columns: 1fr 40px; gap: 14px; align-items: center; padding: 15px 2px; cursor: pointer; text-decoration: none; }
+    .assunto > summary::-webkit-details-marker { display: none; }
+    .texto strong { display: block; font-family: var(--serifa); font-weight: 600; font-size: 1.08rem; color: var(--tinta); line-height: 1.3; }
+    .texto span { display: block; font-size: .9rem; color: var(--apagado); line-height: 1.45; margin-top: 3px; }
+    .assunto > summary:hover strong, .outro:hover strong { text-decoration: underline; text-decoration-color: var(--ouro); text-underline-offset: 4px; }
+    .seta { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--tinta); display: grid; place-items: center; }
+    .seta svg { width: 22px; height: 22px; fill: none; stroke: var(--tinta); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+    .assunto[open] .seta { background: var(--tinta); }
+    .assunto[open] .seta svg { stroke: #fff; transform: rotate(180deg); }
+    .outro { border-top: 1px solid var(--linha); }
+    .outro .seta { border: 0; background: var(--wa); }
+    .outro .seta svg { fill: #fff; stroke: none; }
+    .assunto > p { color: var(--texto); font-size: 1rem; }
+    .assunto h3 { font-family: var(--serifa); font-size: 1.08rem; color: var(--tinta); margin-top: 24px; }
+    .assunto .btn-wa { margin-top: 22px; }
+    .assunto .privado { margin: 10px 0 24px; font-size: .86rem; color: var(--apagado); text-align: center; }
+
+    .itens { list-style: none; margin-top: 10px; border-top: 2px solid var(--tinta); }
+    .item { border-bottom: 1px dashed var(--linha); }
+    .item label { position: relative; display: grid; grid-template-columns: 1fr 30px; gap: 14px; align-items: center; padding: 13px 2px; cursor: pointer; }
+    .item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .nome { font-weight: 600; font-size: 1rem; color: var(--tinta); line-height: 1.35; }
+    .nota { display: block; font-weight: 400; font-size: .87rem; color: var(--apagado); margin-top: 2px; }
+    .marcador { width: 30px; height: 30px; border: 2px solid var(--tinta); border-radius: 4px; display: grid; place-items: center; }
+    .marcador svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .item input:checked + .marcador { background: var(--azul); border-color: var(--azul); }
+    .item input:checked + .marcador svg { opacity: 1; }
+    .item input:focus-visible + .marcador { outline: 3px solid var(--ouro); outline-offset: 2px; }
+
+    .docs { margin-top: 6px; padding-left: 20px; font-size: .97rem; color: var(--texto); }
+    .docs li { margin: 4px 0; }
+    .campo { margin-top: 18px; }
+    .campo label { display: block; font-weight: 600; font-size: .95rem; color: var(--tinta); margin-bottom: 6px; }
+    .campo input { width: 100%; min-height: 52px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--tinta); background: #fff; border: 1.5px solid #8b96a9; border-radius: 8px; -webkit-appearance: none; appearance: none; }
+    .data { margin-top: 12px; padding: 12px 14px; background: var(--fundo); border-radius: 6px; font-size: .95rem !important; }
+    .data strong { display: block; font-family: var(--serifa); font-size: 1.3rem; color: var(--tinta); }
+    .data em { display: block; font-style: normal; color: var(--alerta); margin-top: 2px; }
+    .ressalva { margin-top: 16px; font-size: .9rem; color: var(--apagado); }
+
+    /* ---------- Seções de baixo ---------- */
+    .secao { padding: 48px 0 0; }
+    .secao .col > p { margin-top: 10px; max-width: 58ch; }
+    .passos { list-style: none; counter-reset: p; margin-top: 16px; }
+    .passos li { counter-increment: p; display: grid; grid-template-columns: 42px 1fr; gap: 14px; padding: 10px 0; }
+    .passos li::before { content: counter(p); width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--azul); color: var(--ouro); font-family: var(--serifa); font-weight: 700; font-size: 1.15rem; }
+    .passos strong { display: block; color: var(--tinta); }
+    .duvidas { margin-top: 16px; border-top: 1px solid var(--linha); }
+    .duvidas details { border-bottom: 1px solid var(--linha); }
+    .duvidas summary { list-style: none; cursor: pointer; padding: 15px 36px 15px 0; position: relative; font-weight: 600; color: var(--tinta); }
+    .duvidas summary::-webkit-details-marker { display: none; }
+    .duvidas summary::after { content: '+'; position: absolute; right: 4px; top: 10px; font-family: var(--serifa); font-size: 1.5rem; color: var(--azul); }
+    .duvidas details[open] summary::after { content: '−'; }
+    .duvidas p { padding: 0 0 16px; font-size: 1rem; max-width: 60ch; }
+
+    .rodape { margin-top: 56px; background: var(--azul-fundo); color: #b3bdd0; font-size: .86rem; padding: 32px 0 30px; }
+    .rodape strong { color: #fff; font-family: var(--serifa); font-size: 1rem; font-weight: 600; }
+    .rodape p { margin-top: 10px; }
+    .rodape a { color: #dfe5f0; }
+    .rodape .links a { display: inline-block; margin-right: 14px; padding: 4px 0; }
+
+    .barra { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(233,237,243,.96); border-top: 1px solid var(--linha); visibility: hidden; transform: translateY(110%); transition: transform .25s ease, visibility .25s; z-index: 10; }
+    .barra.on { transform: none; visibility: visible; }
+    .barra .btn-wa { max-width: 600px; margin: 0 auto; min-height: 52px; }
+
+    @media (min-width: 760px) {
+      body { padding-bottom: 0; }
+      .barra { display: none; }
+      .abertura { padding: 52px 0 104px; }
+      .advogados { max-width: 480px; }
+      .abertura .btn-wa, .abertura .btn-adv { max-width: 400px; }
+      .ficha { padding: 34px 38px 14px; }
+    }
+    @media (max-width: 374px) { .advogados { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+  <script src="/rastreamento.js"></script>
+</head>
+<body data-area="previdenciario">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.06-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .89.9-2.93-.2-.31a8.2 8.2 0 1 1 6.78 3.68Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></symbol></svg>
+
+  <header class="topo">
+    <div class="col">
+      <a class="marca" href="/index.html" aria-label="HRS Advocacia, página inicial"><b>HRS</b><span>Advocacia &amp;<br>Consultoria Jurídica</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="abertura">
+      <div class="col">
+        <h1>Problema com o INSS? Conte o que aconteceu.</h1>
+        <p class="lead">Pedido negado, benefício cortado ou dúvida sobre qual pedir. Um advogado lê a sua mensagem, diz quais documentos importam e explica com franqueza os caminhos do seu caso.</p>
+        <ul class="advogados">
+          <li><img src="/lp/previdenciario/adrielly-retrato.jpg" alt="Dra. Adrielly Sousa Oliveira" width="400" height="520" /><div><strong>Adrielly Oliveira</strong><small>OAB/GO 76.478</small></div></li>
+          <li><img src="/trabalhista/paulo-retrato.jpg" alt="Dr. Paulo Renand da Silva Ramalho" width="400" height="520" /><div><strong>Paulo Renand</strong><small>OAB/PI 22.759</small></div></li>
+        </ul>
+        <a class="btn-wa js-wa" data-ponto="topo" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Falar no WhatsApp</a>
+        <a class="btn-adv js-wa" data-ponto="topo-adrielly" data-numero="5562983298288" href="https://wa.me/5562983298288" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Dra. Adrielly Oliveira <b>(62) 98329-8288</b></span></a>
+        <p class="regiao">Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal, pelo celular.</p>
+      </div>
+    </section>
+
+    <section class="escolha" id="assuntos">
+      <div class="col">
+        <div class="ficha">
+          <h2>Qual é o assunto?</h2>
+          <p class="instrucao">Toque no que mais parece com o caso, seu ou de alguém da família. Você vê o que o INSS confere e o que separar.</p>
+          <details class="assunto" id="negado" name="assunto" data-assunto="Pedido negado ou benefício cortado">
+            <summary><span class="texto"><strong>Meu pedido foi negado ou o benefício foi cortado</strong><span>Veja até quando dá para recorrer.</span></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+            <p>O motivo da decisão fica na carta do INSS, dentro do Meu INSS. Em regra, o recurso pode ser feito em até 30 dias, contados do dia em que você soube da decisão. Dependendo do caso, também cabe um novo pedido ou uma ação na Justiça.</p>
+            <div class="campo">
+              <label for="ciencia">Dia em que você soube da decisão</label>
+              <input id="ciencia" type="date" />
+            </div>
+            <p class="data" id="data" aria-live="polite" hidden></p>
+            <h3>Marque o que vale para o caso</h3>
+            <ul class="itens">
+              <li class="item"><label><span class="nome">Tenho a carta com o motivo<span class="nota">No Meu INSS, em &quot;Consultar pedidos&quot;</span></span><input type="checkbox" value="Tenho a carta com o motivo" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Disseram que faltou documento</span><input type="checkbox" value="Disseram que faltou documento" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">A perícia não reconheceu o meu problema</span><input type="checkbox" value="A perícia não reconheceu o meu problema" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Eu recebia e o pagamento parou</span><input type="checkbox" value="Eu recebia e o pagamento parou" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+            </ul>
+            <h3>Se já tiver, separe</h3>
+            <ul class="docs"><li>Carta de decisão do INSS</li><li>Documentos que você já tinha enviado</li><li>Laudos e exames, se o motivo foi a perícia</li></ul>
+            <div class="campo">
+              <label for="local-negado">Sua cidade e estado, se quiser</label>
+              <input id="local-negado" class="js-local" type="text" maxlength="60" autocomplete="address-level2" />
+            </div>
+            <a class="btn-wa js-wa" data-ponto="negado" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar no WhatsApp</a>
+            <a class="btn-adv js-wa" data-ponto="negado-adrielly" data-numero="5562983298288" href="https://wa.me/5562983298288" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Dra. Adrielly Oliveira <b>(62) 98329-8288</b></span></a>
+            <p class="privado">Nada é enviado por esta página. A mensagem abre pronta no seu WhatsApp, você confere e decide se manda.</p>
+          </details>
+          <details class="assunto" id="bpc" name="assunto" data-assunto="BPC/LOAS">
+            <summary><span class="texto"><strong>BPC/LOAS para idoso ou pessoa com deficiência</strong><span>Não precisa ter contribuído para o INSS.</span></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+            <p>É um salário mínimo por mês para quem tem 65 anos ou mais, ou para a pessoa com deficiência de qualquer idade, quando a família tem renda baixa.</p>
+            <h3>Marque o que vale para o caso</h3>
+            <ul class="itens">
+              <li class="item"><label><span class="nome">A pessoa tem 65 anos ou mais</span><input type="checkbox" value="A pessoa tem 65 anos ou mais" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">A pessoa tem deficiência ou limitação de longo prazo<span class="nota">Que dure, ou deva durar, 2 anos ou mais</span></span><input type="checkbox" value="A pessoa tem deficiência ou limitação de longo prazo" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">A renda da família é baixa<span class="nota">A regra geral é até 1/4 do salário mínimo por pessoa. Alguns gastos e rendas têm tratamento próprio</span></span><input type="checkbox" value="A renda da família é baixa" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">O CadÚnico está em dia<span class="nota">Feito no CRAS e atualizado há menos de 2 anos</span></span><input type="checkbox" value="O CadÚnico está em dia" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+            </ul>
+            <h3>Se já tiver, separe</h3>
+            <ul class="docs"><li>Documento e CPF de todos que moram na casa</li><li>Folha resumo do CadÚnico</li><li>Laudos, exames e receitas, no caso de deficiência</li><li>Comprovantes de gastos com saúde</li></ul>
+            <div class="campo">
+              <label for="local-bpc">Sua cidade e estado, se quiser</label>
+              <input id="local-bpc" class="js-local" type="text" maxlength="60" autocomplete="address-level2" />
+            </div>
+            <a class="btn-wa js-wa" data-ponto="bpc" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar no WhatsApp</a>
+            <a class="btn-adv js-wa" data-ponto="bpc-adrielly" data-numero="5562983298288" href="https://wa.me/5562983298288" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Dra. Adrielly Oliveira <b>(62) 98329-8288</b></span></a>
+            <p class="privado">Nada é enviado por esta página. A mensagem abre pronta no seu WhatsApp, você confere e decide se manda.</p>
+          </details>
+          <details class="assunto" id="incapacidade" name="assunto" data-assunto="Benefício por incapacidade">
+            <summary><span class="texto"><strong>Estou doente ou machucado e não consigo trabalhar</strong><span>Auxílio por incapacidade, o antigo auxílio-doença.</span></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+            <p>É para o segurado do INSS que fica mais de 15 dias sem conseguir trabalhar. Quando não há previsão de voltar a trabalhar, pode ser caso de aposentadoria por incapacidade permanente.</p>
+            <h3>Marque o que vale para o caso</h3>
+            <ul class="itens">
+              <li class="item"><label><span class="nome">Estou há mais de 15 dias sem conseguir trabalhar</span><input type="checkbox" value="Estou há mais de 15 dias sem conseguir trabalhar" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Contribuo ou contribuía para o INSS<span class="nota">Em regra são 12 contribuições. Acidente e algumas doenças graves dispensam esse mínimo</span></span><input type="checkbox" value="Contribuo ou contribuía para o INSS" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Tenho laudo ou atestado recente<span class="nota">Com data, assinatura, CRM e tempo de afastamento</span></span><input type="checkbox" value="Tenho laudo ou atestado recente" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Já recebo e o benefício vai acabar<span class="nota">A prorrogação é pedida nos 15 dias antes do fim</span></span><input type="checkbox" value="Já recebo e o benefício vai acabar" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+            </ul>
+            <h3>Se já tiver, separe</h3>
+            <ul class="docs"><li>Laudos, atestados, exames e receitas</li><li>Carteira de trabalho ou carnês do INSS</li><li>Carta do benefício, se já recebe</li></ul>
+            <div class="campo">
+              <label for="local-incapacidade">Sua cidade e estado, se quiser</label>
+              <input id="local-incapacidade" class="js-local" type="text" maxlength="60" autocomplete="address-level2" />
+            </div>
+            <a class="btn-wa js-wa" data-ponto="incapacidade" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar no WhatsApp</a>
+            <a class="btn-adv js-wa" data-ponto="incapacidade-adrielly" data-numero="5562983298288" href="https://wa.me/5562983298288" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Dra. Adrielly Oliveira <b>(62) 98329-8288</b></span></a>
+            <p class="privado">Nada é enviado por esta página. A mensagem abre pronta no seu WhatsApp, você confere e decide se manda.</p>
+          </details>
+          <details class="assunto" id="acidente" name="assunto" data-assunto="Auxílio-acidente">
+            <summary><span class="texto"><strong>Sofri um acidente e fiquei com sequela</strong><span>Auxílio-acidente: dá para receber e continuar trabalhando.</span></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+            <p>É uma indenização mensal para quem ficou com uma sequela permanente que diminui a capacidade para o trabalho que fazia. O acidente pode ter sido fora do serviço, como uma queda de moto.</p>
+            <h3>Marque o que vale para o caso</h3>
+            <ul class="itens">
+              <li class="item"><label><span class="nome">Fiquei com uma sequela que não passou</span><input type="checkbox" value="Fiquei com uma sequela que não passou" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Meu trabalho ficou mais difícil do que era antes</span><input type="checkbox" value="Meu trabalho ficou mais difícil do que era antes" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Na época, eu era empregado, doméstico, avulso ou da agricultura familiar<span class="nota">Autônomo e MEI, em regra, não têm esse benefício</span></span><input type="checkbox" value="Na época, eu era empregado, doméstico, avulso ou da agricultura familiar" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Já recebi auxílio-doença por causa do acidente</span><input type="checkbox" value="Já recebi auxílio-doença por causa do acidente" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+            </ul>
+            <h3>Se já tiver, separe</h3>
+            <ul class="docs"><li>Prontuário do hospital, laudos e exames</li><li>Boletim de ocorrência ou CAT, se houver</li><li>Carteira de trabalho</li><li>Carta do auxílio-doença, se recebeu</li></ul>
+            <div class="campo">
+              <label for="local-acidente">Sua cidade e estado, se quiser</label>
+              <input id="local-acidente" class="js-local" type="text" maxlength="60" autocomplete="address-level2" />
+            </div>
+            <a class="btn-wa js-wa" data-ponto="acidente" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar no WhatsApp</a>
+            <a class="btn-adv js-wa" data-ponto="acidente-adrielly" data-numero="5562983298288" href="https://wa.me/5562983298288" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Dra. Adrielly Oliveira <b>(62) 98329-8288</b></span></a>
+            <p class="privado">Nada é enviado por esta página. A mensagem abre pronta no seu WhatsApp, você confere e decide se manda.</p>
+          </details>
+          <details class="assunto" id="maternidade" name="assunto" data-assunto="Salário-maternidade">
+            <summary><span class="texto"><strong>Salário-maternidade</strong><span>Também para autônoma, MEI, trabalhadora rural e desempregada.</span></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+            <p>É pago, em regra, por 120 dias, por parto, adoção ou guarda para adoção. Depois de uma decisão do STF, o INSS deixou de exigir 10 meses de contribuição. Ainda é preciso ser segurada do INSS na data do parto.</p>
+            <h3>Marque o que vale para o caso</h3>
+            <ul class="itens">
+              <li class="item"><label><span class="nome">O bebê já nasceu ou a adoção já saiu<span class="nota">O pedido também pode ser feito depois do parto</span></span><input type="checkbox" value="O bebê já nasceu ou a adoção já saiu" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Paguei ao menos uma contribuição antes do parto<span class="nota">Como autônoma, MEI ou por conta própria</span></span><input type="checkbox" value="Paguei ao menos uma contribuição antes do parto" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Estava desempregada, mas já tive carteira assinada<span class="nota">A proteção do INSS dura um tempo depois da saída</span></span><input type="checkbox" value="Estava desempregada, mas já tive carteira assinada" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Trabalho na roça ou na pesca</span><input type="checkbox" value="Trabalho na roça ou na pesca" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">O INSS já negou esse pedido</span><input type="checkbox" value="O INSS já negou esse pedido" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+            </ul>
+            <h3>Se já tiver, separe</h3>
+            <ul class="docs"><li>Certidão de nascimento ou termo de guarda</li><li>Carteira de trabalho ou comprovantes de pagamento ao INSS</li><li>Documentos do trabalho rural, se for o caso</li></ul>
+            <div class="campo">
+              <label for="local-maternidade">Sua cidade e estado, se quiser</label>
+              <input id="local-maternidade" class="js-local" type="text" maxlength="60" autocomplete="address-level2" />
+            </div>
+            <a class="btn-wa js-wa" data-ponto="maternidade" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar no WhatsApp</a>
+            <a class="btn-adv js-wa" data-ponto="maternidade-adrielly" data-numero="5562983298288" href="https://wa.me/5562983298288" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Dra. Adrielly Oliveira <b>(62) 98329-8288</b></span></a>
+            <p class="privado">Nada é enviado por esta página. A mensagem abre pronta no seu WhatsApp, você confere e decide se manda.</p>
+          </details>
+          <details class="assunto" id="aposentadoria" name="assunto" data-assunto="Aposentadoria">
+            <summary><span class="texto"><strong>Aposentadoria</strong><span>Idade, tempo, trabalho rural, atividade de risco ou deficiência.</span></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+            <p>Desde a reforma de 2019 existe mais de uma regra, e as de transição mudam a cada ano. Antes de pedir, vale conferir se o INSS registrou todo o seu tempo de trabalho.</p>
+            <h3>Marque o que vale para o caso</h3>
+            <ul class="itens">
+              <li class="item"><label><span class="nome">Já tenho a idade<span class="nota">Regra geral: 62 anos para mulher e 65 para homem. No trabalho rural: 55 e 60</span></span><input type="checkbox" value="Já tenho a idade" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Tenho 15 anos ou mais de contribuição<span class="nota">Homem que começou a contribuir depois da reforma, em regra, precisa de 20</span></span><input type="checkbox" value="Tenho 15 anos ou mais de contribuição" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Faltam períodos de trabalho no meu cadastro do INSS<span class="nota">Confira no extrato CNIS, dentro do Meu INSS</span></span><input type="checkbox" value="Faltam períodos de trabalho no meu cadastro do INSS" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Trabalhei na roça, em atividade de risco ou com deficiência<span class="nota">Esses casos têm regras próprias</span></span><input type="checkbox" value="Trabalhei na roça, em atividade de risco ou com deficiência" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+              <li class="item"><label><span class="nome">Sou servidor público</span><input type="checkbox" value="Sou servidor público" /><span class="marcador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span></label></li>
+            </ul>
+            <h3>Se já tiver, separe</h3>
+            <ul class="docs"><li>Extrato CNIS, baixado no Meu INSS</li><li>Carteiras de trabalho, inclusive as antigas</li><li>Carnês e guias pagas</li><li>PPP ou documentos do trabalho rural, se for o caso</li></ul>
+            <div class="campo">
+              <label for="local-aposentadoria">Sua cidade e estado, se quiser</label>
+              <input id="local-aposentadoria" class="js-local" type="text" maxlength="60" autocomplete="address-level2" />
+            </div>
+            <a class="btn-wa js-wa" data-ponto="aposentadoria" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar no WhatsApp</a>
+            <a class="btn-adv js-wa" data-ponto="aposentadoria-adrielly" data-numero="5562983298288" href="https://wa.me/5562983298288" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Dra. Adrielly Oliveira <b>(62) 98329-8288</b></span></a>
+            <p class="privado">Nada é enviado por esta página. A mensagem abre pronta no seu WhatsApp, você confere e decide se manda.</p>
+          </details>
+          <a class="outro js-wa" data-ponto="outro" data-assunto="Outro assunto do INSS" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><span class="texto"><strong>Outro assunto do INSS</strong><span>Pensão por morte, revisão, desconto no benefício e outros.</span></span><span class="seta" aria-hidden="true"><svg><use href="#wa"/></svg></span></a>
+        </div>
+        <p class="ressalva">As informações desta página são gerais. Marcar ou deixar de marcar um item não define se há direito ao benefício: isso depende da análise dos documentos.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="col">
+        <h2>O pedido no INSS é gratuito</h2>
+        <p>Você pode pedir sozinho, sem advogado, pelo site ou aplicativo Meu INSS ou pelo telefone 135. O advogado pode ajudar a conferir os documentos, entender uma negativa e avaliar um recurso ou uma ação na Justiça.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="col">
+        <h2>Como funciona de longe</h2>
+        <ol class="passos">
+          <li><div><strong>Você manda a mensagem</strong>Conta o que aconteceu, do seu jeito. Pode ser por áudio.</div></li>
+          <li><div><strong>O advogado olha os documentos</strong>Você manda fotos ou prints. A carta do INSS e o extrato CNIS mostram muita coisa.</div></li>
+          <li><div><strong>Você recebe a orientação</strong>Se o benefício se aplica ao seu caso e quais caminhos existem, no INSS ou na Justiça.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="col">
+        <h2>Dúvidas comuns</h2>
+        <div class="duvidas">
+          <details>
+            <summary>Nunca paguei o INSS. Posso ter algum benefício?</summary>
+            <p>O BPC/LOAS não exige contribuição, mas tem regras de idade ou deficiência e de renda da família. Quem trabalhou na roça, em regime de economia familiar, também pode ter direitos no INSS comprovando esse trabalho.</p>
+          </details>
+          <details>
+            <summary>O INSS negou. Ainda dá para fazer alguma coisa?</summary>
+            <p>Depende do motivo da negativa. Em regra, há 30 dias para recorrer no próprio INSS. Também pode caber um novo pedido ou uma ação na Justiça. Por isso a carta com o motivo é o primeiro documento a olhar.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo demora?</summary>
+            <p>Varia conforme o benefício, a perícia e a necessidade de recurso ou ação. Nenhum advogado consegue garantir prazo ou resultado.</p>
+          </details>
+          <details>
+            <summary>Moro no interior. Vocês atendem a minha cidade?</summary>
+            <p>Sim, em todo o Piauí, Maranhão, Goiás e Distrito Federal. A conversa e o envio de documentos são feitos pelo celular. Perícias são presenciais quando o INSS ou a Justiça marcam assim.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="col">
+      <strong>Holanda, Ramalho &amp; Sousa Advocacia e Consultoria Jurídica</strong>
+      <p>Paulo Renand da Silva Ramalho, OAB/PI 22.759 (responsável). Adrielly Sousa Oliveira, OAB/GO 76.478. Aluísio Henrique de Holanda Filho, OAB/PI 8.815. <a href="https://cna.oab.org.br/" target="_blank" rel="noopener">Consultar inscrição na OAB</a>.</p>
+      <p>Conteúdo de caráter exclusivamente informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021. As informações não constituem promessa de resultado.</p>
+      <p>Aviso de segurança: escritório de advocacia privado, sem vínculo com o INSS, a Caixa, tribunais ou qualquer órgão público. Não pedimos senhas, códigos, dados bancários nem pagamento antecipado. Nossos WhatsApps oficiais são (86) 98806-4858 e (62) 98329-8288 (Dra. Adrielly Oliveira).</p>
+      <p class="links"><a href="mailto:advocaciahrseconsultoria@gmail.com">advocaciahrseconsultoria@gmail.com</a><a href="/index.html">hrsadvocacia.adv.br</a><a href="/privacidade.html">Política de Privacidade</a></p>
+    </div>
+  </footer>
+
+  <div class="barra" id="barra">
+    <a class="btn-wa js-wa" data-ponto="barra" href="https://wa.me/5586988064858" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Falar com um advogado</a>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+    var WHATSAPP = '5586988064858';    // número principal; o botão com data-numero usa o próprio número
+    var CAMPANHA = 'previdenciario';   // vai na etiqueta [origem: ...]
+    var PRAZO_RECURSO = 30;            // dias, contados da ciência da decisão do INSS
+
+    var lista = function (sel, raiz) { return Array.prototype.slice.call((raiz || document).querySelectorAll(sel)); };
+    var br = function (d) { return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }); };
+
+    /* ---------- Prazo do recurso ---------- */
+    var ciencia = document.getElementById('ciencia'), caixa = document.getElementById('data');
+    function lerCiencia() {
+      if (!ciencia.value) return null;
+      var p = ciencia.value.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+      return (isNaN(d) || +p[0] < 2000 || d > new Date()) ? null : d;
+    }
+    function atualizarPrazo() {
+      var d = lerCiencia();
+      caixa.hidden = !d;
+      if (!d) { caixa.textContent = ''; return; }
+      var fim = new Date(d), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      fim.setDate(fim.getDate() + PRAZO_RECURSO);
+      caixa.innerHTML = 'Prazo para recorrer no INSS, em regra<strong>até ' + br(fim) + '</strong>' +
+        (hoje > fim ? '<em>Pela conta simples, esse prazo já passou. Ainda pode caber um novo pedido ou uma ação na Justiça.</em>' : '');
+    }
+    ciencia.addEventListener('input', atualizarPrazo);
+    ciencia.addEventListener('change', atualizarPrazo);
+
+    /* ---------- A cidade digitada em um assunto vale para os outros ---------- */
+    var locais = lista('.js-local');
+    locais.forEach(function (c) {
+      c.addEventListener('input', function () { locais.forEach(function (o) { if (o !== c) o.value = c.value; }); });
+    });
+
+    /* ---------- Abre só um assunto por vez, também em navegador antigo ---------- */
+    var assuntos = lista('.assunto');
+    assuntos.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        assuntos.forEach(function (o) { if (o !== d) o.open = false; });
+        if (d.getBoundingClientRect().top < 0) d.scrollIntoView({ block: 'start' });
+      });
+    });
+
+    /* ---------- Mensagem do WhatsApp ---------- */
+    function origem() { return (window.HRS && window.HRS.origem) ? window.HRS.origem() : 'direto'; }
+    function montarMensagem(a) {
+      var painel = a.closest('.assunto'), linhas = ['Olá! Vim pela página previdenciária do HRS Advocacia.'];
+      var assunto = (painel || a).getAttribute('data-assunto');
+      linhas.push(assunto ? 'Assunto: ' + assunto + '.' : 'Quero falar com um advogado sobre o meu caso no INSS.');
+      if (painel) {
+        var marcados = lista('input:checked', painel);
+        if (marcados.length) { linhas.push('', 'O que marquei:'); marcados.forEach(function (i) { linhas.push('• ' + i.value); }); }
+        if (painel.id === 'negado' && lerCiencia()) linhas.push('', 'Soube da decisão em: ' + br(lerCiencia()));
+      }
+      var local = locais[0].value.trim();
+      if (local) linhas.push('', 'Cidade: ' + local);
+      linhas.push('', '[origem: ' + origem() + ' · ' + CAMPANHA + ' · ' + a.getAttribute('data-ponto') + ']');
+      return linhas.join('\n');
+    }
+    lista('.js-wa').forEach(function (a) {
+      function atualizar() { a.href = 'https://wa.me/' + (a.getAttribute('data-numero') || WHATSAPP) + '?text=' + encodeURIComponent(montarMensagem(a)); }
+      a.addEventListener('pointerdown', atualizar);
+      a.addEventListener('focus', atualizar);
+      a.addEventListener('click', function () {
+        atualizar();
+        // Vai só a área: o que a pessoa marcou (dado de saúde) nunca é enviado ao Google.
+        if (window.HRS && window.HRS.registrarContato) window.HRS.registrarContato({ area: 'previdenciario' });
+      });
+      atualizar();
+    });
+
+    /* ---------- Barra fixa: só quando os botões principais estão fora da tela ---------- */
+    var barra = document.getElementById('barra');
+    if ('IntersectionObserver' in window) {
+      var visiveis = new Set();
+      var obs = new IntersectionObserver(function (es) {
+        es.forEach(function (x) { x.isIntersecting ? visiveis.add(x.target) : visiveis.delete(x.target); });
+        barra.classList.toggle('on', visiveis.size === 0);
+      });
+      obs.observe(document.querySelector('.abertura .btn-wa'));
+      obs.observe(document.querySelector('.ficha'));
+    } else { barra.classList.add('on'); }
+  })();
+  </script>
+</body>
+</html>

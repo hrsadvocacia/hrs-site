@@ -54,7 +54,7 @@ Página de serviço (indexada no Google, entra no sitemap) e destino da campanha
 
 ## Página previdenciária — `/lp/previdenciario/`
 
-Página de campanha para os benefícios do INSS (pedido negado, BPC/LOAS, incapacidade, auxílio-acidente, salário-maternidade e aposentadoria). `noindex`, como a `/lp/trabalhista/`.
+Página de campanha para os benefícios do INSS (pedido negado, BPC/LOAS, incapacidade, auxílio-acidente, salário-maternidade e aposentadoria). Aparece na busca do Google (`index`) e está no sitemap desde 30/12/2026, ao contrário da `/lp/trabalhista/`.
 
 - WhatsApp principal `5586988064858`; o segundo botão vai para a Dra. Adrielly (`5562983298288`), com `-adrielly` no fim da etiqueta (ex.: `bpc-adrielly`). Os dois contam a mesma conversão "Contato WhatsApp" (via `/rastreamento.js`).
 - A etiqueta sai como `[origem: google/ads · previdenciario · bpc]`. O 3º campo é o botão: `topo`, `barra`, `fim`, `perfil-…`, `outro` ou o assunto (`negado`, `bpc`, `incapacidade`, `acidente`, `maternidade`, `aposentadoria`).

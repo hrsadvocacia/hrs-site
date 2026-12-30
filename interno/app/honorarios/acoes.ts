@@ -46,12 +46,16 @@ const esquemaContrato = z.object({
   unidade: z.enum(["GOIANIA", "TERESINA", "TIMON"]),
   quantidadeParcelas: z.string().optional().or(z.literal("")),
   primeiroVencimento: z.string().optional().or(z.literal("")),
+  area: z.enum(["TRABALHISTA", "FAMILIA", "PREVIDENCIARIO", "IMOBILIARIO", "CIVEL", "EMPRESARIAL", "TRIBUTARIO", "CRIMINAL"], { message: "Escolha a área do contrato." }),
+  valorMulta: z.string().optional().or(z.literal("")),
+  valorBeneficioMensal: z.string().optional().or(z.literal("")),
+  parcelasBeneficio: z.string().optional().or(z.literal("")),
 });
 
 const CAMPOS_CONTRATO = [
   "clienteId", "modalidade", "valorFixo", "percentualExito", "valorProLabore", "valorMensal",
   "objeto", "dataAssinatura", "vigenciaInicio", "vigenciaFim", "unidade",
-  "quantidadeParcelas", "primeiroVencimento",
+  "quantidadeParcelas", "primeiroVencimento", "area", "valorMulta", "valorBeneficioMensal", "parcelasBeneficio",
 ] as const;
 
 /**
@@ -85,12 +89,24 @@ export async function criarContrato(
       percentualExito: d.percentualExito ? Number(d.percentualExito.replace(",", ".")) : null,
       valorProLabore: centavosOuNulo(d.valorProLabore ?? ""),
       valorMensal: centavosOuNulo(d.valorMensal ?? ""),
+      valorMulta: centavosOuNulo(d.valorMulta ?? ""),
+      valorBeneficioMensal: d.area === "PREVIDENCIARIO" ? centavosOuNulo(d.valorBeneficioMensal ?? "") : null,
     };
   } catch (e) {
     return { erro: e instanceof Error ? e.message : "Valor inválido.", valores };
   }
 
-  const errosModalidade = validarModalidade(d.modalidade as Modalidade, campos);
+  const parcelasBeneficio = d.area === "PREVIDENCIARIO" && d.parcelasBeneficio ? Number(d.parcelasBeneficio) : null;
+  if (parcelasBeneficio !== null && (!Number.isInteger(parcelasBeneficio) || parcelasBeneficio < 0 || parcelasBeneficio > 60)) {
+    return { erro: "Confira os campos destacados.", campos: { parcelasBeneficio: "Informe um número inteiro de parcelas." }, valores };
+  }
+
+  const errosModalidade = validarModalidade(d.modalidade as Modalidade, {
+    valorFixo: campos.valorFixo,
+    percentualExito: campos.percentualExito,
+    valorProLabore: campos.valorProLabore,
+    valorMensal: campos.valorMensal,
+  });
   if (errosModalidade.length > 0) {
     return { erro: errosModalidade.join(" "), valores };
   }
@@ -123,6 +139,10 @@ export async function criarContrato(
       valorProLabore: campos.valorProLabore !== null ? paraDecimal(campos.valorProLabore) : null,
       valorMensal: campos.valorMensal !== null ? paraDecimal(campos.valorMensal) : null,
       objeto: d.objeto,
+      area: d.area,
+      valorMulta: campos.valorMulta !== null ? paraDecimal(campos.valorMulta) : null,
+      valorBeneficioMensal: campos.valorBeneficioMensal !== null ? paraDecimal(campos.valorBeneficioMensal) : null,
+      parcelasBeneficio,
       dataAssinatura: dataUTC(d.dataAssinatura),
       vigenciaInicio: dataUTC(d.vigenciaInicio),
       vigenciaFim: d.vigenciaFim ? dataUTC(d.vigenciaFim) : null,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { salvarMetas, salvarSemana, type EstadoMetas } from "./acoes";
+import { salvarMetaMensal, salvarMetas, salvarSemana, type EstadoMetas } from "./acoes";
 
 function Mensagem({ estado }: { estado: EstadoMetas }) {
   if (estado.erro) return <p className="aviso aviso-erro">{estado.erro}</p>;
@@ -109,6 +109,39 @@ export function FormularioMetas({ inicial }: { inicial: Record<string, string> }
         </label>
       </fieldset>
       <button type="submit" disabled={pendente}>{pendente ? "Salvando…" : "Salvar metas"}</button>
+    </form>
+  );
+}
+
+export function FormularioMetaMensal({ mes, inicial }: { mes: string; inicial: { receitaMeta: string; contratosMeta: string; observacao: string } }) {
+  const [estado, enviar, pendente] = useActionState<EstadoMetas, FormData>(salvarMetaMensal, {});
+  const erro = (c: string) => estado.campos?.[c];
+  return (
+    <form className="formulario" action={enviar}>
+      <Mensagem estado={estado} />
+      <input type="hidden" name="mes" value={mes} />
+      <fieldset>
+        <legend>Meta deste mês</legend>
+        <div className="linha">
+          <label>
+            <span>Receita sem trabalhista (R$)</span>
+            <input name="receitaMeta" inputMode="decimal" defaultValue={inicial.receitaMeta} placeholder="3.600,00" />
+            {erro("receitaMeta") && <small className="erro-campo">{erro("receitaMeta")}</small>}
+          </label>
+          <label>
+            <span>Contratos com entrada</span>
+            <input name="contratosMeta" inputMode="numeric" defaultValue={inicial.contratosMeta} />
+            {erro("contratosMeta") && <small className="erro-campo">{erro("contratosMeta")}</small>}
+          </label>
+        </div>
+        <label>
+          <span>Observação</span>
+          <input name="observacao" defaultValue={inicial.observacao} />
+        </label>
+      </fieldset>
+      <div className="acoes">
+        <button type="submit" disabled={pendente}>{pendente ? "Salvando..." : "Salvar meta do mês"}</button>
+      </div>
     </form>
   );
 }

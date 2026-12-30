@@ -24,6 +24,8 @@ const AREAS: [string, string][] = [
   ["IMOBILIARIO", "Imobiliário"],
   ["CIVEL", "Cível"],
   ["EMPRESARIAL", "Empresarial"],
+  ["TRIBUTARIO", "Tributário"],
+  ["CRIMINAL", "Criminal"],
 ];
 
 export function FormularioCliente({ acao, inicial = {}, id, rotuloBotao, advogados }: Props) {
@@ -54,7 +56,8 @@ export function FormularioCliente({ acao, inicial = {}, id, rotuloBotao, advogad
           </label>
           <label>
             <span>CPF / CNPJ</span>
-            <input name="cpfCnpj" defaultValue={valorDe("cpfCnpj")} required />
+            <input name="cpfCnpj" defaultValue={valorDe("cpfCnpj")} required={!id} />
+            {id && !valorDe("cpfCnpj") && <small>Cliente importado sem documento: pode salvar sem ele, mas complete quando tiver.</small>}
             {erroDe("cpfCnpj") && (
               <small className="erro-campo">{erroDe("cpfCnpj")}</small>
             )}
@@ -203,6 +206,15 @@ export function FormularioCliente({ acao, inicial = {}, id, rotuloBotao, advogad
             )}
           </label>
         </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Felicitações</legend>
+        <label key={`felic-${valorDe("aceitaFelicitacoes")}`} style={{ flexDirection: "row", alignItems: "center", gap: ".5rem" }}>
+          <input type="checkbox" name="aceitaFelicitacoes" value="sim" defaultChecked={valorDe("aceitaFelicitacoes") === "sim"} style={{ width: "auto" }} />
+          <span>O cliente autorizou receber mensagens de aniversário e de datas comemorativas</span>
+        </label>
+        <small>Marque só se o cliente disse que aceita. Sem essa autorização ele não entra nas listas de felicitações.</small>
       </fieldset>
 
       <fieldset>

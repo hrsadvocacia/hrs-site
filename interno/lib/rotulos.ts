@@ -46,6 +46,8 @@ export const AREA_ATUACAO: Record<string, string> = {
   IMOBILIARIO: "Imobiliário",
   CIVEL: "Cível",
   EMPRESARIAL: "Empresarial",
+  TRIBUTARIO: "Tributário",
+  CRIMINAL: "Criminal",
 };
 
 export const GRAU: Record<string, string> = {
@@ -148,6 +150,8 @@ export const CATEGORIA_TEMPLATE: Record<string, string> = {
   MOVIMENTACAO_PROCESSO: "Movimentação no processo",
   CONVITE_REUNIAO: "Convite para reunião",
   COBRANCA_PARCELA: "Cobrança de parcela",
+  ANIVERSARIO: "Aniversário",
+  DATA_COMEMORATIVA: "Data comemorativa",
 };
 
 export const STATUS_ENVIO: Record<string, string> = {

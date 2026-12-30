@@ -109,6 +109,10 @@ model Usuario {
   casosResponsavel     Caso[]               @relation("CasoResponsavel")
   semanasTrafego       SemanaTrafego[]      @relation("SemanaTrafegoRegistro")
   metasTrafego         MetasTrafego[]       @relation("MetasTrafegoAlteracao")
+  metasMensais         MetaMensal[]         @relation("MetaMensalAlteracao")
+  importacoesFeitas    ImportacaoClientes[] @relation("ImportacaoCriadaPor")
+  importacoesDesfeitas ImportacaoClientes[] @relation("ImportacaoDesfeitaPor")
+  copiasSeguranca      CopiaSeguranca[]     @relation("CopiaSegurancaUsuario")
   acessosPortalCriados AcessoPortal[]       @relation("AcessoPortalCriadoPor")
 
   @@index([perfil, ativo])
@@ -258,6 +262,9 @@ enum AreaAtuacao {
   IMOBILIARIO
   CIVEL
   EMPRESARIAL
+  /// Fora das seis do site, mas o escritorio ja tem clientes nelas.
+  TRIBUTARIO
+  CRIMINAL
 }
 
 model Cliente {
@@ -304,6 +311,17 @@ model Cliente {
   lead           Lead?
   acessosPortal  AcessoPortal[]
   casos          Caso[]
+
+  /// Consentimento para receber felicitacoes (aniversario e datas
+  /// comemorativas). Sem ele o cliente nao entra nas listas: mensagem de
+  /// cortesia sem pedido do titular e publicidade (Provimento 205/2021) e
+  /// tratamento sem base legal (LGPD art. 7, I).
+  aceitaFelicitacoes   Boolean   @default(false)
+  aceitaFelicitacoesEm DateTime?
+
+  /// Lote de importacao que criou o cliente, para poder desfazer.
+  importacaoId String?             @db.Uuid
+  importacao   ImportacaoClientes? @relation(fields: [importacaoId], references: [id])
 
   @@index([nome])
   @@index([unidadeResponsavel, ativo])
@@ -1169,6 +1187,8 @@ enum CategoriaTemplate {
   MOVIMENTACAO_PROCESSO
   CONVITE_REUNIAO
   COBRANCA_PARCELA
+  ANIVERSARIO
+  DATA_COMEMORATIVA
 }
 
 model TemplateMensagem {
@@ -1308,12 +1328,20 @@ model ContratoHonorarios {
   valorProLabore  Decimal? @db.Decimal(14, 2)
   valorMensal     Decimal? @db.Decimal(14, 2)
 
-  objeto         String
-  dataAssinatura DateTime  @db.Date
-  vigenciaInicio DateTime  @db.Date
-  vigenciaFim    DateTime? @db.Date
-  unidade        Unidade
-  ativo          Boolean   @default(true)
+  objeto               String
+  /// Area do contrato. Trabalhista e acompanhado a parte nas metas de 2027.
+  area                 AreaAtuacao?
+  /// Multa por rescisao imotivada pelo cliente, prevista no contrato.
+  valorMulta           Decimal?     @db.Decimal(14, 2)
+  /// Previdenciario: alem do percentual sobre os atrasados, o equivalente a
+  /// N parcelas mensais do beneficio (o padrao do escritorio e 5).
+  valorBeneficioMensal Decimal?     @db.Decimal(14, 2)
+  parcelasBeneficio    Int?
+  dataAssinatura       DateTime     @db.Date
+  vigenciaInicio       DateTime     @db.Date
+  vigenciaFim          DateTime?    @db.Date
+  unidade              Unidade
+  ativo                Boolean      @default(true)
 
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
@@ -1611,4 +1639,63 @@ model SemanaTrafego {
   atualizadoEm DateTime @updatedAt
 
   @@map("semana_trafego")
+}
+
+/// Meta de receita do mes (sem os honorarios trabalhistas, que sao
+/// acompanhados a parte). `mes` e sempre o dia 1.
+model MetaMensal {
+  mes           DateTime @id @db.Date
+  receitaMeta   Decimal  @db.Decimal(14, 2)
+  contratosMeta Int?
+  observacao    String?
+
+  alteradoPorId String?  @db.Uuid
+  alteradoPor   Usuario? @relation("MetaMensalAlteracao", fields: [alteradoPorId], references: [id])
+  atualizadoEm  DateTime @updatedAt
+
+  @@map("meta_mensal")
+}
+
+/// Lote de clientes importados de planilha. Desfazer apaga os clientes do
+/// lote que ainda nao ganharam nada depois (processo, contrato, caso...).
+model ImportacaoClientes {
+  id          String   @id @default(uuid()) @db.Uuid
+  quantidade  Int
+  origem      String
+  criadoPorId String   @db.Uuid
+  criadoPor   Usuario  @relation("ImportacaoCriadaPor", fields: [criadoPorId], references: [id])
+  criadoEm    DateTime @default(now())
+
+  desfeitaEm    DateTime?
+  desfeitaPorId String?   @db.Uuid
+  desfeitaPor   Usuario?  @relation("ImportacaoDesfeitaPor", fields: [desfeitaPorId], references: [id])
+
+  clientes Cliente[]
+
+  @@map("importacao_clientes")
+}
+
+enum TipoCopiaSeguranca {
+  GERADA
+  RESTAURACAO_TESTADA
+}
+
+/// Registro de cada copia gerada e de cada teste de restauracao. O arquivo
+/// em si nunca fica no sistema: vai cifrado para o computador do socio.
+model CopiaSeguranca {
+  id        String             @id @default(uuid()) @db.Uuid
+  tipo      TipoCopiaSeguranca
+  usuarioId String             @db.Uuid
+  usuario   Usuario            @relation("CopiaSegurancaUsuario", fields: [usuarioId], references: [id])
+  criadoEm  DateTime           @default(now())
+  /// Hash do arquivo cifrado, para casar o teste com a copia testada.
+  sha256    String
+  bytes     Int
+  tabelas   Int
+  linhas    Int
+  ok        Boolean
+  detalhe   String?
+
+  @@index([tipo, criadoEm])
+  @@map("copia_seguranca")
 }

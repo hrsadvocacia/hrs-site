@@ -4,7 +4,7 @@ import { Cabecalho } from "@/app/cabecalho";
 import { exigirPermissao } from "@/lib/sessao";
 import { prisma } from "@/lib/prisma";
 import { pode } from "@/lib/rbac";
-import { formatarCpfCnpj } from "@/lib/documentos";
+import { documentoPendente, formatarCpfCnpj } from "@/lib/documentos";
 import { AREA_ATUACAO, ETAPA_CASO, ORIGEM_CLIENTE, SITUACAO_PROCESSO, TIPO_CONTATO, TIPO_PESSOA, UNIDADE, rotulo } from "@/lib/rotulos";
 import { registrar } from "@/lib/auditoria";
 import { FormularioCliente } from "../formulario";
@@ -103,7 +103,8 @@ export default async function DetalheCliente({
               nome: cliente.nome,
               nomeSocial: cliente.nomeSocial ?? "",
               nomeFantasia: cliente.nomeFantasia ?? "",
-              cpfCnpj: cliente.cpfCnpj,
+              cpfCnpj: documentoPendente(cliente.cpfCnpj) ? "" : cliente.cpfCnpj,
+              aceitaFelicitacoes: cliente.aceitaFelicitacoes ? "sim" : "",
               dataNascimento: cliente.dataNascimento?.toISOString().slice(0, 10) ?? "",
               estadoCivil: cliente.estadoCivil ?? "",
               profissao: cliente.profissao ?? "",

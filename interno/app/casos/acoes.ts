@@ -16,7 +16,7 @@ const ETAPAS = [
   "CUMPRIMENTO",
   "FINALIZADO",
 ] as const;
-const AREAS = ["TRABALHISTA", "FAMILIA", "PREVIDENCIARIO", "IMOBILIARIO", "CIVEL", "EMPRESARIAL"] as const;
+const AREAS = ["TRABALHISTA", "FAMILIA", "PREVIDENCIARIO", "IMOBILIARIO", "CIVEL", "EMPRESARIAL", "TRIBUTARIO", "CRIMINAL"] as const;
 
 export interface EstadoCaso {
   erro?: string;

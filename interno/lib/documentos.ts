@@ -64,7 +64,19 @@ export function validarCpfCnpj(entrada: string): boolean {
   return false;
 }
 
+/**
+ * Cliente importado de planilha sem documento recebe um marcador unico no
+ * lugar do CPF (a coluna e obrigatoria e unica). Nunca e exibido como numero.
+ */
+export const PREFIXO_DOCUMENTO_PENDENTE = "PENDENTE-";
+
+export function documentoPendente(cpfCnpj: string): boolean {
+  return cpfCnpj.startsWith(PREFIXO_DOCUMENTO_PENDENTE);
+}
+
 export function formatarCpfCnpj(entrada: string): string {
+  if (documentoPendente(entrada)) return "CPF a completar";
+  if (entrada.startsWith("ANON-")) return "Anonimizado";
   const d = somenteDigitos(entrada);
   if (d.length === 11) {
     return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;

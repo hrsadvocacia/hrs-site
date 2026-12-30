@@ -32,6 +32,25 @@ lei federal** — são ponto facultativo. Entram no seed com
 tribunal, porque quem decide se há expediente é o ato do tribunal, não o
 costume. Sexta-feira Santa entra como `true`.
 
+## O que a migração de 30/12/2026 lançou para 2027 (rascunho)
+
+A migração `20261230010000_calendarios_2027` lançou, com a fonte em cada
+linha, o que foi achado até 30/12/2026. Nada virou `VIGENTE`: a aprovação
+continua sendo ato de sócio, tribunal por tribunal, na tela Calendários.
+
+- **Feriados estaduais:** GO 28/10, PI 19/10, MA 28/07.
+- **Feriados municipais:** Goiânia 24/05 e 24/10; Teresina 16/08, 08/12 e
+  27/05 (Corpus Christi, lei municipal); Timon 19/03, 16/08, 15/10 e 22/12
+  (pela lista de 2024: conferir o decreto de 2027); São Luís 29/06 e 08/09.
+  Anápolis 31/07 ficou de fora (cai no sábado e a lei não foi achada).
+- **TRT-18** (Portaria 3205/2026 e feriados regimentais), **TRT-16** (Portaria
+  GP 762/2026), **TJMA** (Resolução-GP 113/2026), **STJ** (Portaria 991/2026) e
+  **TRF-1** (só Lei 5.010/1966, art. 62).
+- Pontos facultativos sem certeza de suspensão (TJMA, STJ) entraram **sem**
+  suspender expediente: a falha, se houver, é contar um dia a menos, nunca a mais.
+- **TRT-22, TJPI, TJGO e TST:** ato de 2027 não achado; os rascunhos estão
+  vazios e com a observação do que falta. Corpus Christi depende desses atos.
+
 ## O que falta preencher
 
 ### 1. Feriados estaduais

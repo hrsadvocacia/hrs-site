@@ -9,7 +9,7 @@ import { consolidar, situacaoParcela } from "@/lib/honorarios/regras";
 import { deDecimal, formatarBRL, formatarCentavos } from "@/lib/honorarios/dinheiro";
 import { dataBR, hojeISO, iso } from "@/lib/tempo";
 import {
-  FORMA_PAGAMENTO, MODALIDADE_HONORARIOS, NATUREZA_HONORARIOS, STATUS_PARCELA, UNIDADE, rotulo,
+  AREA_ATUACAO, FORMA_PAGAMENTO, MODALIDADE_HONORARIOS, NATUREZA_HONORARIOS, STATUS_PARCELA, UNIDADE, rotulo,
 } from "@/lib/rotulos";
 import { FormularioLancamento, FormularioPagamento, FormularioStatusParcela } from "../formularios";
 import { encerrarContrato, marcarRecebido } from "../acoes";
@@ -74,6 +74,11 @@ export default async function FichaContrato({
             {contrato.valorProLabore && <div><strong>Pró-labore</strong><div>{formatarBRL(deDecimal(contrato.valorProLabore))}</div></div>}
             {contrato.valorMensal && <div><strong>Mensalidade</strong><div>{formatarBRL(deDecimal(contrato.valorMensal))}</div></div>}
             {contrato.percentualExito && <div><strong>Êxito</strong><div>{String(contrato.percentualExito)}%</div></div>}
+            <div><strong>Área</strong><div>{contrato.area ? rotulo(AREA_ATUACAO, contrato.area) : "Não informada"}</div></div>
+            {contrato.valorBeneficioMensal && (
+              <div><strong>Parcelas do benefício</strong><div>{contrato.parcelasBeneficio ?? 0} × {formatarBRL(deDecimal(contrato.valorBeneficioMensal))} = {formatarBRL(deDecimal(contrato.valorBeneficioMensal) * (contrato.parcelasBeneficio ?? 0))}</div></div>
+            )}
+            {contrato.valorMulta && <div><strong>Multa rescisória</strong><div>{formatarBRL(deDecimal(contrato.valorMulta))}</div></div>}
             <div><strong>Assinatura</strong><div>{dataBR(contrato.dataAssinatura)}</div></div>
             <div><strong>Vigência</strong><div>{dataBR(contrato.vigenciaInicio)} a {contrato.vigenciaFim ? dataBR(contrato.vigenciaFim) : "indeterminado"}</div></div>
           </div>

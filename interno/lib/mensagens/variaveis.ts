@@ -12,7 +12,9 @@ export type Categoria =
   | "AUDIENCIA_DESIGNADA"
   | "MOVIMENTACAO_PROCESSO"
   | "CONVITE_REUNIAO"
-  | "COBRANCA_PARCELA";
+  | "COBRANCA_PARCELA"
+  | "ANIVERSARIO"
+  | "DATA_COMEMORATIVA";
 
 const COMUNS = ["nome", "primeiro_nome", "escritorio", "unidade", "advogado", "telefone_escritorio"] as const;
 
@@ -24,6 +26,9 @@ export const VARIAVEIS_POR_CATEGORIA: Readonly<Record<Categoria, readonly string
   // "valor" aqui é o valor da PARCELA DE HONORÁRIO contratada — dívida líquida
   // e certa do cliente, não estimativa de quanto ele vai receber.
   COBRANCA_PARCELA: [...COMUNS, "numero_parcela", "valor", "vencimento", "forma_pagamento"],
+  // Felicitações: só cortesia. Nenhuma variável de processo ou de valor.
+  ANIVERSARIO: [...COMUNS],
+  DATA_COMEMORATIVA: [...COMUNS, "data_comemorativa"],
 };
 
 export const CATEGORIAS: readonly Categoria[] = Object.keys(VARIAVEIS_POR_CATEGORIA) as Categoria[];

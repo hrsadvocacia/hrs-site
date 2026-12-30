@@ -139,3 +139,48 @@ export async function salvarMetas(_a: EstadoMetas, dados: FormData): Promise<Est
   revalidatePath("/metas");
   return { ok: "Metas salvas." };
 }
+
+const esquemaMetaMensal = z.object({
+  mes: z.string().regex(/^\d{4}-\d{2}$/, "Mês inválido."),
+  contratosMeta: z.string().regex(/^\d{0,3}$/, "Informe um número inteiro.").optional(),
+  observacao: z.string().trim().max(500).optional(),
+});
+
+/** Meta de receita do mês (sem trabalhista). Sócio ou financeiro. */
+export async function salvarMetaMensal(_a: EstadoMetas, dados: FormData): Promise<EstadoMetas> {
+  const usuario = await exigirPermissao("financeiro", "editar");
+  const analise = esquemaMetaMensal.safeParse({
+    mes: String(dados.get("mes") ?? ""),
+    contratosMeta: String(dados.get("contratosMeta") ?? ""),
+    observacao: String(dados.get("observacao") ?? ""),
+  });
+  const receita = centavos(String(dados.get("receitaMeta") ?? ""));
+  if (!analise.success || receita === null) {
+    return {
+      erro: "Confira os campos destacados.",
+      campos: {
+        ...(receita === null ? { receitaMeta: "Informe o valor, por exemplo 3.600,00." } : {}),
+        ...(analise.success ? {} : { contratosMeta: analise.error.issues[0]?.message ?? "Valor inválido." }),
+      },
+    };
+  }
+  const d = analise.data;
+  const mes = new Date(`${d.mes}-01T00:00:00Z`);
+  const valores = {
+    receitaMeta: paraDecimal(receita),
+    contratosMeta: d.contratosMeta ? Number(d.contratosMeta) : null,
+    observacao: d.observacao || null,
+    alteradoPorId: usuario.id,
+  };
+  await prisma.metaMensal.upsert({ where: { mes }, update: valores, create: { mes, ...valores } });
+  await registrar({
+    usuarioId: usuario.id,
+    usuarioEmail: usuario.email,
+    acao: "ALTERACAO",
+    entidade: "meta_mensal",
+    entidadeId: d.mes,
+    descricao: `Meta do mês ${d.mes} alterada`,
+  });
+  revalidatePath("/metas/mes");
+  return { ok: "Meta do mês salva." };
+}

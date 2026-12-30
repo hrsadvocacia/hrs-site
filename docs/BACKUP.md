@@ -21,11 +21,54 @@ O PITR do provedor cobre falha de infraestrutura e erro humano recente
 conta, disputa comercial com o provedor nem exclusão da organização. Por isso
 existe a cópia própria abaixo.
 
-## Cópia própria — semanal, fora do provedor
+## Cópia própria pelo sistema (o caminho normal)
 
-Gerada por quem administra o sistema, guardada em local sob controle do
-escritório (disco cifrado ou cofre de arquivos do escritório — **não** em
-serviço de terceiro não contratado como operador, LGPD art. 39).
+Tela **Cópia de segurança** (só sócio), no menu do sistema:
+
+1. **Gerar e baixar a cópia.** O sócio digita uma frase (12 caracteres ou
+   mais) e o arquivo `hrs-interno-copia-AAAA-MM-DD.hrsbkp` baixa no
+   computador dele. O arquivo sai cifrado (AES-256-GCM, chave derivada da
+   frase por scrypt). A frase não é gravada em lugar nenhum: fica no
+   gerenciador de senhas do sócio. Guardar o arquivo em dois lugares.
+2. **Testar a cópia.** Na mesma tela, enviar o arquivo e a frase. O sistema
+   restaura tudo num esquema à parte, dentro de uma transação, confere e
+   desfaz no fim. Ele prova que: a frase abre o arquivo; a cópia é desta
+   versão do sistema; todo registro volta para a sua tabela com os tipos,
+   restrições e índices únicos de produção; as chaves estrangeiras fecham; e a
+   chave de criptografia atual abre o 2FA das contas da cópia. O resultado
+   fica no histórico da tela e na auditoria.
+
+Rotina sugerida: uma cópia por semana, um teste por mês. A importação de
+clientes por planilha exige cópia gerada nas últimas 24 horas.
+
+Limite: o teste pelo navegador aceita arquivo de até 4 MB (limite da Vercel).
+Acima disso, teste com o script abaixo num banco à parte.
+
+> A chave de criptografia da aplicação (`CHAVE_CRIPTOGRAFIA_V*`) e o
+> `AUTH_SECRET` **não** vão na cópia. Guarde-os no gerenciador de senhas, à
+> parte da frase. Cópia sem a chave não recupera segredo TOTP nem dado de
+> saúde.
+
+## Restauração de verdade (desastre)
+
+Num banco **novo e vazio** (no Neon: criar um branch novo):
+
+```bash
+# no computador, com o código do sistema da data da cópia
+DATABASE_URL="postgresql://...banco-novo..." npx prisma migrate deploy
+DATABASE_URL="postgresql://...banco-novo..." npx tsx prisma/restaurar-copia.ts hrs-interno-copia-AAAA-MM-DD.hrsbkp
+# a frase é pedida no terminal e não aparece na tela
+```
+
+O script recusa banco que já tenha contas, restaura numa transação, confere a
+contagem de cada tabela e acerta a numeração automática da auditoria. Depois,
+apontar a `DATABASE_URL` da Vercel para o banco novo, com as mesmas chaves.
+
+Ensaio feito em 30/12/2026 num banco local: cópia gerada pela tela, teste pela
+tela, restauração pelo script num banco novo e entrada com senha e 2FA no banco
+restaurado. Tudo passou.
+
+## Alternativa: pg_dump (se o sistema estiver fora do ar)
 
 ```bash
 # 1. Dump lógico completo, com dados
@@ -61,35 +104,20 @@ pg_restore --dbname="postgresql://.../hrs_restauracao" \
   --no-owner --no-privileges \
   hrs_interno_2026-09-12.dump
 
-# Conferir que as invariantes vieram junto (triggers e CHECKs)
-psql "postgresql://.../hrs_restauracao" -v ON_ERROR_STOP=1 \
-  -f interno/prisma/testes/invariantes.sql
 ```
 
-O último passo é o que distingue restauração de cópia de arquivos: se as
-triggers de *append-only* e as CHECKs de prazo não vierem, o banco restaurado
-aceita o que o original recusava.
+> `interno/prisma/testes/invariantes.sql` INSERE linhas de teste e usa códigos
+> fixos (como TRT18) que já existem num banco com dados. Ele serve para conferir
+> um banco recém-migrado e vazio, não uma cópia restaurada.
 
-## Teste de restauração — obrigatório e registrado
+## Teste de restauração — registrado
 
-A cada trimestre, restaure o dump mais recente num banco descartável e
-registre o resultado na tabela abaixo. O teste confere quatro coisas:
+O teste mensal é o da tela **Cópia de segurança** (seção acima): o histórico
+dela é o registro. Quem restaurar pelo pg_dump anota aqui:
 
-1. `pg_restore` termina sem erro;
-2. `invariantes.sql` passa inteiro (todas as invariantes vieram);
-3. contagem de linhas de `prazo`, `cliente`, `processo` e `auditoria` bate com
-   a do dia do dump;
-4. a aplicação sobe contra o banco restaurado e um login funciona — o que
-   prova que a chave de criptografia guardada abre os segredos TOTP.
-
-| Data do teste | Dump testado | Quem fez | Invariantes | Login | Observação |
-|---|---|---|---|---|---|
-| _(preencher no primeiro teste)_ | | | | | |
-
-**Enquanto a primeira linha desta tabela estiver vazia, o escritório não sabe
-se consegue restaurar.** Faça o primeiro teste antes de colocar o sistema em
-produção, com o banco ainda vazio: é o momento mais barato de descobrir que
-falta alguma coisa no procedimento.
+| Data do teste | Cópia testada | Quem fez | Resultado | Observação |
+|---|---|---|---|---|
+| 30/12/2026 | ensaio local, banco de teste | Claude | passou | tela, script e entrada com 2FA no banco restaurado |
 
 ## O que restaurar NÃO recupera
 

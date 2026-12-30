@@ -141,6 +141,7 @@ export default async function Clientes({
           {pode(usuario.perfil, "cliente", "criar") && (
             <Link className="botao" href="/clientes/novo">Novo cliente</Link>
           )}
+          {pode(usuario.perfil, "relatorioSocio", "exportar") && <Link className="botao-secundario" href="/clientes/importar">Importar planilha</Link>}
         </form>
 
         <p className="legenda">

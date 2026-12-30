@@ -19,6 +19,17 @@ const MODALIDADES: Array<{ valor: string; rotulo: string; campos: string[] }> = 
   { valor: "CONSULTIVO_MENSAL", rotulo: "Consultivo mensal", campos: ["valorMensal"] },
 ];
 
+const AREAS_CONTRATO: [string, string][] = [
+  ["TRABALHISTA", "Trabalhista"],
+  ["PREVIDENCIARIO", "Previdenciário"],
+  ["FAMILIA", "Família"],
+  ["CIVEL", "Cível e consumidor"],
+  ["IMOBILIARIO", "Imobiliário"],
+  ["EMPRESARIAL", "Empresarial"],
+  ["TRIBUTARIO", "Tributário"],
+  ["CRIMINAL", "Criminal"],
+];
+
 export function FormularioContrato({
   clientes,
   processos,
@@ -33,6 +44,7 @@ export function FormularioContrato({
   const erroDe = (c: string) => estado.campos?.[c];
   const [modalidade, setModalidade] = useState(valorDe("modalidade", "FIXO"));
   const [clienteId, setClienteId] = useState(valorDe("clienteId"));
+  const [area, setArea] = useState(valorDe("area"));
   const camposVisiveis = MODALIDADES.find((m) => m.valor === modalidade)?.campos ?? [];
   const mostra = (c: string) => camposVisiveis.includes(c);
   const parcelavel = mostra("valorFixo") || mostra("valorProLabore") || mostra("valorMensal");
@@ -78,6 +90,15 @@ export function FormularioContrato({
       <fieldset>
         <legend>Honorários</legend>
         <label>
+          <span>Área do contrato</span>
+          <select key={`a-${valorDe("area")}`} name="area" required defaultValue={area} onChange={(e) => setArea(e.target.value)}>
+            <option value="" disabled>Selecione</option>
+            {AREAS_CONTRATO.map(([v, r]) => <option key={v} value={v}>{r}</option>)}
+          </select>
+          <small>O trabalhista é acompanhado à parte nas metas do mês.</small>
+          {erroDe("area") && <small className="erro-campo">{erroDe("area")}</small>}
+        </label>
+        <label>
           <span>Modalidade</span>
           <select key={`m-${valorDe("modalidade")}`} name="modalidade" defaultValue={modalidade}
             onChange={(e) => setModalidade(e.target.value)}>
@@ -111,6 +132,25 @@ export function FormularioContrato({
             </label>
           )}
         </div>
+        {area === "PREVIDENCIARIO" && (
+          <div className="linha">
+            <label>
+              <span>Benefício mensal (R$)</span>
+              <input name="valorBeneficioMensal" inputMode="decimal" placeholder="1.518,00" defaultValue={valorDe("valorBeneficioMensal")} />
+              <small>Regra do escritório: além do percentual sobre os atrasados, o equivalente a parcelas do benefício.</small>
+            </label>
+            <label>
+              <span>Parcelas do benefício</span>
+              <input type="number" name="parcelasBeneficio" min={0} max={60} defaultValue={valorDe("parcelasBeneficio", "5")} />
+              {erroDe("parcelasBeneficio") && <small className="erro-campo">{erroDe("parcelasBeneficio")}</small>}
+            </label>
+          </div>
+        )}
+        <label>
+          <span>Multa por rescisão sem motivo pelo cliente (R$)</span>
+          <input name="valorMulta" inputMode="decimal" placeholder="5.000,00" defaultValue={valorDe("valorMulta", "5.000,00")} />
+          <small>Deixe em branco se o contrato não prevê multa.</small>
+        </label>
         {parcelavel && (
           <div className="linha">
             <label>

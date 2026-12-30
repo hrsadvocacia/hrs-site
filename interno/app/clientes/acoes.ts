@@ -6,7 +6,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { exigirPermissao } from "@/lib/sessao";
 import { registrar, camposAlterados } from "@/lib/auditoria";
-import { somenteDigitos, validarCpfCnpj } from "@/lib/documentos";
+import { documentoPendente, somenteDigitos, validarCpfCnpj } from "@/lib/documentos";
 
 /**
  * Base legal do tratamento (LGPD): art. 7, V — execucao de contrato de
@@ -47,6 +47,7 @@ const esquemaCliente = z.object({
   telefone: z.string().trim().optional().or(z.literal("")),
   whatsapp: z.string().trim().optional().or(z.literal("")),
   email: z.string().trim().email("E-mail inválido.").optional().or(z.literal("")),
+  aceitaFelicitacoes: z.string().optional(),
 });
 
 export interface EstadoFormulario {
@@ -63,14 +64,14 @@ const CAMPOS_CLIENTE = [
   "tipoPessoa", "nome", "nomeSocial", "nomeFantasia", "cpfCnpj",
   "dataNascimento", "estadoCivil", "profissao", "origem", "origemDetalhe",
   "unidadeResponsavel", "advogadoResponsavelId", "observacoes", "cep", "logradouro", "numero",
-  "bairro", "municipio", "uf", "telefone", "whatsapp", "email",
+  "bairro", "municipio", "uf", "telefone", "whatsapp", "email", "aceitaFelicitacoes",
 ] as const;
 
 function opcional(valor: FormDataEntryValue | null): string {
   return String(valor ?? "").trim();
 }
 
-const AREAS = ["TRABALHISTA", "FAMILIA", "PREVIDENCIARIO", "IMOBILIARIO", "CIVEL", "EMPRESARIAL"] as const;
+const AREAS = ["TRABALHISTA", "FAMILIA", "PREVIDENCIARIO", "IMOBILIARIO", "CIVEL", "EMPRESARIAL", "TRIBUTARIO", "CRIMINAL"] as const;
 type Area = (typeof AREAS)[number];
 
 /** Areas marcadas no formulario (checkboxes com o mesmo nome). */
@@ -148,6 +149,8 @@ export async function criarCliente(
       areas,
       advogadoResponsavelId: d.advogadoResponsavelId || null,
       observacoes: d.observacoes || null,
+      aceitaFelicitacoes: d.aceitaFelicitacoes === "sim",
+      aceitaFelicitacoesEm: d.aceitaFelicitacoes === "sim" ? new Date() : null,
       enderecos:
         d.logradouro && d.municipio && d.uf
           ? {
@@ -194,6 +197,31 @@ export async function criarCliente(
   redirect(`/clientes/${cliente.id}`);
 }
 
+/**
+ * Contatos principais editados na ficha. Antes, a edicao ignorava os
+ * contatos (so a criacao gravava) — e o cliente importado sem telefone nao
+ * tinha como ganhar um.
+ */
+async function atualizarContatos(
+  clienteId: string,
+  valores: Record<"TELEFONE" | "WHATSAPP" | "EMAIL", string>,
+): Promise<void> {
+  const atuais = await prisma.contatoCliente.findMany({ where: { clienteId }, orderBy: { principal: "desc" } });
+  for (const tipo of ["TELEFONE", "WHATSAPP", "EMAIL"] as const) {
+    const valor = valores[tipo].trim();
+    const atual = atuais.find((c) => c.tipo === tipo);
+    if (atual && valor && atual.valor !== valor) {
+      await prisma.contatoCliente.update({ where: { id: atual.id }, data: { valor } });
+    } else if (atual && !valor) {
+      await prisma.contatoCliente.delete({ where: { id: atual.id } });
+    } else if (!atual && valor) {
+      await prisma.contatoCliente.create({
+        data: { clienteId, tipo, valor, principal: !atuais.some((c) => c.principal) && tipo !== "EMAIL" },
+      });
+    }
+  }
+}
+
 export async function editarCliente(
   _anterior: EstadoFormulario,
   dados: FormData,
@@ -208,7 +236,12 @@ export async function editarCliente(
   const bruto = Object.fromEntries(
     CAMPOS_CLIENTE.map((campo) => [campo, opcional(dados.get(campo))]),
   );
-  const analise = esquemaCliente.safeParse(bruto);
+  // Cliente importado sem CPF pode ser editado sem informar o documento:
+  // o marcador pendente continua ate alguem preencher.
+  const manterPendente = documentoPendente(antes.cpfCnpj) && !bruto.cpfCnpj;
+  const analise = manterPendente
+    ? esquemaCliente.omit({ cpfCnpj: true }).safeParse(bruto)
+    : esquemaCliente.safeParse(bruto);
 
   if (!analise.success) {
     const campos: Record<string, string> = {};
@@ -219,8 +252,16 @@ export async function editarCliente(
     return { erro: "Confira os campos destacados.", campos, valores: { ...bruto, areas: areasMarcadas(dados).join(",") } };
   }
 
-  const d = analise.data;
+  const d = analise.data as z.infer<typeof esquemaCliente>;
+  const documento = manterPendente ? antes.cpfCnpj : somenteDigitos(d.cpfCnpj);
+  if (documento !== antes.cpfCnpj) {
+    const outro = await prisma.cliente.findUnique({ where: { cpfCnpj: documento }, select: { id: true } });
+    if (outro && outro.id !== id) {
+      return { erro: "Já existe outro cliente com este CPF/CNPJ.", campos: { cpfCnpj: "Documento já cadastrado." }, valores: { ...bruto, areas: areasMarcadas(dados).join(",") } };
+    }
+  }
   const areas = areasMarcadas(dados);
+  const aceita = d.aceitaFelicitacoes === "sim";
   const erroResponsavel = await conferirResponsavel(d.advogadoResponsavelId ?? "");
   if (erroResponsavel) {
     return { erro: "Confira os campos destacados.", campos: { advogadoResponsavelId: erroResponsavel }, valores: { ...bruto, areas: areas.join(",") } };
@@ -230,7 +271,7 @@ export async function editarCliente(
     nome: d.nome,
     nomeSocial: d.nomeSocial || null,
     nomeFantasia: d.nomeFantasia || null,
-    cpfCnpj: somenteDigitos(d.cpfCnpj),
+    cpfCnpj: documento,
     dataNascimento: d.dataNascimento ? new Date(d.dataNascimento) : null,
     estadoCivil: d.estadoCivil || null,
     profissao: d.profissao || null,
@@ -240,9 +281,12 @@ export async function editarCliente(
     areas,
     advogadoResponsavelId: d.advogadoResponsavelId || null,
     observacoes: d.observacoes || null,
+    aceitaFelicitacoes: aceita,
+    aceitaFelicitacoesEm: aceita ? (antes.aceitaFelicitacoes ? antes.aceitaFelicitacoesEm : new Date()) : null,
   };
 
   await prisma.cliente.update({ where: { id }, data: depois });
+  await atualizarContatos(id, { TELEFONE: d.telefone ?? "", WHATSAPP: d.whatsapp ?? "", EMAIL: d.email ?? "" });
 
   await registrar({
     usuarioId: usuario.id,

@@ -39,6 +39,7 @@ export default async function Mensagens() {
 
         <div className="acoes">
           {pode(usuario.perfil, "templateMensagem", "criar") && <Link className="botao" href="/mensagens/novo">Novo template</Link>}
+          <Link className="botao-secundario" href="/mensagens/felicitacoes">Felicitações (aniversários e datas)</Link>
         </div>
 
         <h2>Templates</h2>

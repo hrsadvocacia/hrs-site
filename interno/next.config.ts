@@ -4,7 +4,12 @@ const nextConfig: NextConfig = {
   // TypeScript 7 (compilador nativo) ainda nao expoe a API que o Next usa para
   // checar tipos no build; a CLI resolve. Os tipos sao verificados de todo
   // modo por `npm run typecheck`.
-  experimental: { useTypeScriptCli: true },
+  experimental: {
+    useTypeScriptCli: true,
+    // O teste da copia de seguranca envia o arquivo por server action. O
+    // limite da propria Vercel para o corpo da requisicao e 4,5 MB.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
 
   // Sistema interno: nada aqui deve ser indexado nem embutido em iframe.
   async headers() {

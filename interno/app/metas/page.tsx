@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Cabecalho } from "@/app/cabecalho";
 import { exigirPermissao } from "@/lib/sessao";
 import { prisma } from "@/lib/prisma";
@@ -89,6 +90,7 @@ export default async function MetasTrafego() {
       <Cabecalho nome={usuario.nome} perfil={usuario.perfil} unidade={usuario.unidade} />
       <main>
         <h1>Metas do tráfego</h1>
+        <p className="legenda"><Link href="/metas/mes">Painel do mês (receita sem trabalhista, contratos, entrada)</Link></p>
         <p className="legenda">
           Anúncios de {formatarBRL(metas.investimentoSemanalCentavos)} por semana para trazer {metas.contatosSemana} contatos
           e fechar {faixaContratos} contratos. A semana vai de segunda a domingo.

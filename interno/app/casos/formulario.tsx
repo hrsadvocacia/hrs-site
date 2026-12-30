@@ -10,6 +10,8 @@ const AREAS: [string, string][] = [
   ["IMOBILIARIO", "Imobiliário"],
   ["CIVEL", "Cível"],
   ["EMPRESARIAL", "Empresarial"],
+  ["TRIBUTARIO", "Tributário"],
+  ["CRIMINAL", "Criminal"],
 ];
 
 export function FormularioCaso({

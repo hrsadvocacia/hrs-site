@@ -51,3 +51,19 @@ Página de serviço (indexada no Google, entra no sitemap) e destino da campanha
 - Não cita cidades nem endereço de escritório físico: diz "Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal".
 - O formulário pergunta estado e cidade, que vão na mensagem do WhatsApp. A etiqueta sai como `[origem: google/ads · trabalhista · topo]`.
 - Mesmo número de WhatsApp (`5586988064858`) e mesma conversão "Contato WhatsApp" das outras páginas (via `/rastreamento.js`).
+
+## Página previdenciária — `/lp/previdenciario/`
+
+Página de campanha para os benefícios do INSS (pedido negado, BPC/LOAS, incapacidade, auxílio-acidente, salário-maternidade e aposentadoria). `noindex`, como a `/lp/trabalhista/`.
+
+- WhatsApp principal `5586988064858`; o segundo botão vai para a Dra. Adrielly (`5562983298288`), com `-adrielly` no fim da etiqueta (ex.: `bpc-adrielly`). Os dois contam a mesma conversão "Contato WhatsApp" (via `/rastreamento.js`).
+- A etiqueta sai como `[origem: google/ads · previdenciario · bpc]`. O 3º campo é o botão: `topo`, `barra`, `outro` ou o assunto (`negado`, `bpc`, `incapacidade`, `acidente`, `maternidade`, `aposentadoria`).
+- O que a pessoa marca é dado de saúde: só vai na mensagem que ela mesma envia, nunca para o Google.
+- **Revisão jurídica antes de anunciar**: explicações e notas de cada assunto. Reconferir quando mudar regra do INSS.
+
+| Canal | Link |
+| --- | --- |
+| Google Ads (URL final) | `https://hrsadvocacia.adv.br/lp/previdenciario/` |
+| Instagram bio / stories | `https://hrsadvocacia.adv.br/lp/previdenciario/?utm_source=instagram&utm_medium=organico&utm_campaign=previdenciario` |
+| Instagram patrocinado | `https://hrsadvocacia.adv.br/lp/previdenciario/?utm_source=instagram&utm_medium=pago&utm_campaign=previdenciario-jan27` |
+| Perfil da Empresa no Google | `https://hrsadvocacia.adv.br/lp/previdenciario/?utm_source=google&utm_medium=perfil&utm_campaign=previdenciario` |

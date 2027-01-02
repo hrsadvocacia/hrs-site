@@ -243,7 +243,7 @@ function renderResultado(r, entrada) {
       <div class="res-linha"><span>Valor de referência</span><span class="val">${fmtBRL(r.valorAtualizadoEstimado)}</span></div>
       ${descLinhas.join('')}
       <div class="res-liquido"><span class="lbl">Líquido estimado</span><span class="val">${fmtBRL(r.liquidoEstimado)}</span></div>
-      <p style="margin-top:12px;font-size:12.5px;color:#7d90ad;">${r.descontosEstimados.observacao}</p>
+      <p style="margin-top:12px;font-size:15px;color:var(--apagado);">${r.descontosEstimados.observacao}</p>
     </div>`;
 
   const alertas = r.alertas.length
@@ -286,8 +286,8 @@ function renderLead() {
       <p class="lead-sub">Converse com um advogado do escritório pelo WhatsApp. A conversa é iniciada por você e nada é enviado por esta página.</p>
       <form id="leadForm" novalidate>
         <div class="sim-field"><label for="l-nome">Seu primeiro nome (opcional)</label><input type="text" id="l-nome" name="nome" autocomplete="given-name" maxlength="40" /></div>
-        <a class="btn-whatsapp" id="l-whatsapp-btn" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Falar com o advogado pelo WhatsApp</a>
-        <p class="lead-status">Você confere a mensagem no WhatsApp antes de enviar. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+        <a class="bt verde js-wa btn-whatsapp" id="l-whatsapp-btn" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Falar com o advogado pelo WhatsApp</a>
+        <p class="lead-status">Você confere a mensagem no WhatsApp antes de enviar. Veja a <a href="/privacidade.html">Política de Privacidade</a>.</p>
       </form>
     </div>`;
 }
@@ -299,7 +299,7 @@ function renderTetoIndefinido() {
     <div class="sim-config">
       <h2>Depende da lei do ente devedor</h2>
       <p>Para outros entes públicos, o teto que separa RPV de precatório é definido pela <strong>lei local</strong> de cada um, e por isso não é possível classificar automaticamente o seu crédito aqui.</p>
-      <p style="font-size:13px;color:#7d90ad;">${ref}</p>
+      <p style="font-size:15px;color:var(--apagado);">${ref}</p>
       <p>Uma análise dos autos por um advogado permite identificar o teto aplicável ao seu caso e a estimativa de recebimento.</p>
     </div>
     <div class="sim-disclaimer">${DISCLAIMER}</div>
@@ -311,7 +311,7 @@ function renderEmConfiguracao() {
     <div class="sim-config">
       <h2>Simulador em configuração</h2>
       <p>Os parâmetros legais desta ferramenta estão sendo conferidos por um advogado do escritório antes de entrarem no ar. Enquanto isso, você pode falar diretamente com a nossa equipe para uma orientação sobre o seu crédito.</p>
-      <a class="btn-whatsapp" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, tenho um crédito contra o poder público e gostaria de uma orientação.')}" target="_blank" rel="noopener">Falar com o escritório</a>
+      <a class="bt verde js-wa btn-whatsapp" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, tenho um crédito contra o poder público e gostaria de uma orientação.')}" target="_blank" rel="noopener">Falar com o escritório</a>
     </div>
     <div class="sim-disclaimer">${DISCLAIMER}</div>`;
 }
@@ -331,6 +331,11 @@ function ligarLead(entrada, r) {
     link.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   };
   ['pointerdown', 'focus', 'click'].forEach((ev) => link.addEventListener(ev, atualizar));
+  link.addEventListener('click', (e) => {
+    // Pergunta o estado e abre o número certo: (86) PI e MA, (62) GO.
+    if (window.HRSfalar) { e.preventDefault(); window.HRSfalar(decodeURIComponent(link.href.split('?text=')[1])); }
+    else if (window.HRS) window.HRS.registrarContato({ area: 'precatorio' });
+  });
   atualizar();
 }
 

@@ -50,15 +50,15 @@ Página de serviço (indexada no Google, entra no sitemap) e destino da campanha
 
 - Não cita cidades nem endereço de escritório físico: diz "Atendimento em todo o Piauí, Maranhão, Goiás e Distrito Federal".
 - O formulário pergunta estado e cidade, que vão na mensagem do WhatsApp. A etiqueta sai como `[origem: google/ads · trabalhista · topo]`.
-- Mesmo número de WhatsApp (`5586988064858`) e mesma conversão "Contato WhatsApp" das outras páginas (via `/rastreamento.js`).
+- Mesma conversão "Contato WhatsApp" das outras páginas (via `/rastreamento.js`). Número por estado: ver "Visual e WhatsApp" abaixo.
 
 ## Página previdenciária — `/lp/previdenciario/`
 
 Página de campanha para os benefícios do INSS (pedido negado, BPC/LOAS, incapacidade, auxílio-acidente, salário-maternidade e aposentadoria). Aparece na busca do Google (`index`) e está no sitemap desde 30/12/2026, ao contrário da `/lp/trabalhista/`.
 
-- WhatsApp principal `5586988064858`; o segundo botão vai para a Dra. Adrielly (`5562983298288`), com `-adrielly` no fim da etiqueta (ex.: `bpc-adrielly`). Os dois contam a mesma conversão "Contato WhatsApp" (via `/rastreamento.js`).
+- Cada botão pergunta o estado e abre o número certo (ver "Visual e WhatsApp" abaixo). Os telefones de "Quem lê a sua mensagem" abrem direto. Todos contam a conversão "Contato WhatsApp" (via `/rastreamento.js`).
 - A etiqueta sai como `[origem: google/ads · previdenciario · bpc]`. O 3º campo é o botão: `topo`, `barra`, `fim`, `perfil-…`, `outro` ou o assunto (`negado`, `bpc`, `incapacidade`, `acidente`, `maternidade`, `aposentadoria`).
-- Usa o visual do site (`/style.css` e `/script.js`), com o mesmo menu e rodapé: ao mudar menu ou rodapé do site, mudar aqui também. Tem link na página inicial e em Áreas.
+- Usa o visual do site (`/hrs.css` e `/hrs.js`), com o mesmo menu e rodapé: ao mudar menu ou rodapé, mudar em todas as páginas.
 - O que a pessoa marca é dado de saúde: só vai na mensagem que ela mesma envia, nunca para o Google.
 - **Revisão jurídica antes de anunciar**: explicações e notas de cada assunto. Reconferir quando mudar regra do INSS.
 
@@ -68,3 +68,13 @@ Página de campanha para os benefícios do INSS (pedido negado, BPC/LOAS, incapa
 | Instagram bio / stories | `https://hrsadvocacia.adv.br/lp/previdenciario/?utm_source=instagram&utm_medium=organico&utm_campaign=previdenciario` |
 | Instagram patrocinado | `https://hrsadvocacia.adv.br/lp/previdenciario/?utm_source=instagram&utm_medium=pago&utm_campaign=previdenciario-jan27` |
 | Perfil da Empresa no Google | `https://hrsadvocacia.adv.br/lp/previdenciario/?utm_source=google&utm_medium=perfil&utm_campaign=previdenciario` |
+
+## Visual e WhatsApp (desde 02/01/2027)
+
+Todas as páginas usam `/hrs.css` (cores, fontes, componentes) e `/hrs.js` (menu, escolha do estado, formulário de contato). Não há mais `style.css`, `script.js` nem `lp/lp.css`.
+
+- **Números:** (86) 98806-4858 para Piauí, Maranhão e outros estados; (62) 98329-8288 para Goiás. O botão pergunta "De onde você fala?" e a conversão só é contada no toque do número.
+- **Anúncio trabalhista do Google** (`gclid`): a campanha só aparece no Piauí e no Maranhão, então o botão vai direto ao (86), sem perguntar.
+- **Campanha com estado no link:** `?uf=go`, `?uf=pi` ou `?uf=ma` no fim da URL pula a pergunta. Usar quando anunciar em Goiás ou na página do INSS, ex.: `https://hrsadvocacia.adv.br/lp/previdenciario/?uf=go`.
+- **Endereços** só na Política de Privacidade (Goiânia e Timon). Nas outras páginas, só os estados e "atendimento presencial e remoto".
+- **Fotos das pontes e das cidades:** Moura Alves, Mauricio Pokemon e Leandro Moura, MTur. O crédito no rodapé é obrigatório.
